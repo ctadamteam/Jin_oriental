@@ -6,7 +6,7 @@
 const EXPECTED_ORIGIN = 'https://jinclinic.co.kr';
 const EXPECTED_IMAGE = `${EXPECTED_ORIGIN}/images/seo/jinclinic-og.png`;
 const EXPECTED_LOGO = `${EXPECTED_ORIGIN}/images/logo_black.png`;
-const EXPECTED_PAGE_COUNT = 45;
+const EXPECTED_PAGE_COUNT = 46;
 const args = process.argv.slice(2);
 const warningsOnlyForH1 = args.includes('--warn-h1');
 const positional = args.filter((arg) => !arg.startsWith('--'));
