@@ -21,6 +21,26 @@ export const EVENTS_PER_PAGE = 9;
 
 export const EVENT_ITEMS: EventItem[] = [
   {
+    id: 16,
+    slug: 'sonbal-ttasumjeong',
+    title: "차가운 손발에 따뜻한 온기를 '손발 따숨정' 이벤트",
+    summary: '수족냉증 · 저림·시림 · 말초순환장애 · 1통(180정) 15만원 / 2+1통 30만원 특가',
+    category: 'EVENT · 면역/보약',
+    image: '/images/events/event16.jpg',
+    width: 1086,
+    height: 1448,
+    bgColor: '#F8DCE6',
+    detailSections: [
+      {
+        heading: '손발 따숨정 이벤트 금액',
+        items: [
+          { label: '1통(180정)', value: '150,000원' },
+          { label: '2+1통', value: '300,000원' },
+        ],
+      },
+    ],
+  },
+  {
     id: 15,
     slug: 'silk-neck-lifting',
     title: "십년 젊어지는 목선 케어 '실크넥 리프팅' 이벤트",

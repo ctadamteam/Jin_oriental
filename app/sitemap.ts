@@ -42,14 +42,21 @@ const NOVEMBER_13_UPDATED_PATHS = new Set([
   '/events/silk-neck-lifting',
 ]);
 
+const RECENT_CONTENT_DATES = new Map([
+  ['/', '2026-12-03'],
+  ['/events', '2026-12-03'],
+  ['/events/sonbal-ttasumjeong', '2026-12-03'],
+  ['/about/diet-system', '2026-11-20'],
+]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return PUBLISHED_PAGES.map(({ path }) => ({
     url: new URL(path, SITE_URL).href,
     // Use the verified content revision date, never the build time.
-    lastModified: NOVEMBER_13_UPDATED_PATHS.has(path)
+    lastModified: RECENT_CONTENT_DATES.get(path) ?? (NOVEMBER_13_UPDATED_PATHS.has(path)
       ? '2026-11-13'
       : NOVEMBER_UPDATED_PATHS.has(path)
       ? '2026-11-05'
-      : UPDATED_PATHS.has(path) ? '2026-10-30' : '2026-10-26',
+      : UPDATED_PATHS.has(path) ? '2026-10-30' : '2026-10-26'),
   }));
 }

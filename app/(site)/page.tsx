@@ -3,6 +3,8 @@ import { MainHeroSection } from '@/components/home/MainHeroSection';
 import { DoctorProfileSection } from '@/components/home/DoctorProfileSection';
 import { ReviewSection } from '@/components/home/ReviewSection';
 import { MedicineIntroSection } from '@/components/home/MedicineIntroSection';
+import { TreatmentPhilosophySection } from '@/components/home/TreatmentPhilosophySection';
+import { FiveOrganBalanceSection } from '@/components/home/FiveOrganBalanceSection';
 import { BeforeAfterSection } from '@/components/home/BeforeAfterSection';
 import { InbodyCasesSection } from '@/components/home/InbodyCasesSection';
 import { JinStorySection } from '@/components/home/JinStorySection';
@@ -22,6 +24,8 @@ export default function Home() {
       <MainHeroSection />
       {/* <DoctorProfileSection /> */}
       <MedicineIntroSection />
+      <TreatmentPhilosophySection />
+      <FiveOrganBalanceSection />
       <ReviewSection />
       <InbodyCasesSection />
       {/* <BeforeAfterSection /> */}

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useAccessibleOverlay } from './useAccessibleOverlay';
+import { MainPopupWinterEvent } from './MainPopupWinterEvent';
 
 const TAB_ORDER = [3, 0, 1, 2] as const;
 const AUTO_SLIDE_INTERVAL = 5000;
@@ -617,91 +618,10 @@ export default function MainPopup() {
             </div>
 
             {/* ============================================================
-                4. 월별이벤트 - 가을이벤트 탭
+                4. 월별이벤트 - 겨울이벤트 탭 (Figma 807:213)
                ============================================================ */}
             <div className={getSlidePanelClass(3)} aria-hidden={activeTab !== 3} inert={activeTab !== 3}>
-              <div className="shrink-0 flex-1 w-full h-full min-h-[460px] lg:min-h-[548px] px-4 py-8 lg:p-10 relative overflow-hidden select-text bg-[#EAE0CC] flex flex-col items-center justify-center">
-                {/* [PC 전용] 기존 전체 배경 에셋 100% 유지 */}
-                <div
-                  className="hidden lg:block absolute inset-0 bg-cover bg-center pointer-events-none select-none"
-                  style={{ backgroundImage: "url('/images/main/popup/popup_bg_4_clean.jpg')" }}
-                />
-
-                {/* [모바일 전용] 배경 제거(마스크) 없이 12개 가을 나뭇잎 전체가 온전히 보이는 모바일 전용 배경 */}
-                <div
-                  className="lg:hidden absolute inset-0 bg-cover bg-center pointer-events-none select-none"
-                  style={{ backgroundImage: "url('/images/main/popup/popup_bg_4_mo.jpg')" }}
-                />
-
-                {/* 중앙 타이포그래피 및 버튼 영역 */}
-                <div className="relative z-10 flex flex-col items-center text-center w-full max-w-[660px]">
-                  {/* HELLO AUTUMN (Figma 546:5 - Paperlogy 600 SemiBold) */}
-                  <p className="font-paperlogy font-semibold text-[#6E5524] text-[15px] lg:text-[25px] leading-[1.4] tracking-[0.15em] mb-2.5 lg:mb-4">
-                    HELLO AUTUMN
-                  </p>
-
-                  {/* 진한의원 (Figma 561:30 - 원본 서체 그래픽 + 투명 HTML 텍스트 오버레이) */}
-                  <div className="relative inline-flex items-center justify-center w-[180px] lg:w-[310px] xl:w-[347px] aspect-[347/95] mb-3 lg:mb-3.5">
-                    <img
-                      src="/images/main/popup/event_autumn_clinic_title.png"
-                      alt=""
-                      aria-hidden="true"
-                      className="w-full h-full object-contain pointer-events-none select-none"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center font-paperlogy font-extrabold text-[40px] lg:text-[68px] xl:text-[78px] leading-none tracking-[-0.02em] text-transparent select-text selection:bg-[#6E5524]/25 selection:text-transparent whitespace-nowrap">
-                      진한의원
-                    </span>
-                  </div>
-
-                  {/* [PC 전용] 10월 가을 이벤트 1줄 유지 */}
-                  <div className="hidden lg:inline-flex relative items-center justify-center lg:w-[540px] xl:w-[640px] aspect-[640/95] lg:mb-10">
-                    <img
-                      src="/images/main/popup/event_autumn_main_title.png"
-                      alt=""
-                      aria-hidden="true"
-                      className="w-full h-full object-contain pointer-events-none select-none"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center font-paperlogy font-extrabold lg:text-[62px] xl:text-[74px] leading-none tracking-[-0.03em] text-transparent select-text selection:bg-[#AF480F]/25 selection:text-transparent whitespace-nowrap">
-                      10월 가을 이벤트
-                    </span>
-                  </div>
-
-                  {/* [모바일 전용] 10월 / 가을 이벤트 2줄 분리 배치 */}
-                  <div className="flex lg:hidden flex-col items-center mb-6">
-                    <div className="relative inline-flex items-center justify-center w-[98px] aspect-[323/171] mb-2">
-                      <img
-                        src="/images/main/popup/event_autumn_oct.png"
-                        alt=""
-                        aria-hidden="true"
-                        className="w-full h-full object-contain pointer-events-none select-none"
-                      />
-                      <span className="absolute inset-0 flex items-center justify-center font-paperlogy font-extrabold text-[44px] leading-none tracking-[-0.03em] text-transparent select-text selection:bg-[#AF480F]/25 selection:text-transparent whitespace-nowrap">
-                        10월
-                      </span>
-                    </div>
-                    <div className="relative inline-flex items-center justify-center w-[270px] max-w-full aspect-[892/171]">
-                      <img
-                        src="/images/main/popup/event_autumn_sub.png"
-                        alt=""
-                        aria-hidden="true"
-                        className="w-full h-full object-contain pointer-events-none select-none"
-                      />
-                      <span className="absolute inset-0 flex items-center justify-center font-paperlogy font-extrabold text-[44px] leading-none tracking-[-0.03em] text-transparent select-text selection:bg-[#AF480F]/25 selection:text-transparent whitespace-nowrap">
-                        가을 이벤트
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* 이벤트 바로가기 > 버튼 (Figma 561:33 - /events 페이지 이동) */}
-                  <Link
-                    href="/events"
-                    onClick={handleClose}
-                    className="inline-flex min-h-11 items-center justify-center bg-[#551805] hover:bg-[#421203] text-white font-medium text-[16px] lg:text-[23px] xl:text-[25px] tracking-[-0.05em] w-[176px] h-[38px] lg:w-[233px] lg:h-[46px] rounded-full shadow-md transition-all hover:scale-[1.03] cursor-pointer"
-                  >
-                    이벤트 바로가기 &gt;
-                  </Link>
-                </div>
-              </div>
+              <MainPopupWinterEvent onClose={handleClose} />
             </div>
 
           </div>
