@@ -985,7 +985,7 @@ export function Slide11Mobile() {
                 </div>
                 <strong
                   className={`shrink-0 font-['Pretendard'] font-extrabold self-center ${
-                    item.isNo ? 'text-[#5B9FDB]' : 'text-[#137E43]'
+                    item.isNo ? 'text-[#5B9FDB]' : 'text-[#DC2626]'
                   }`}
                   style={{ fontSize: mcqw(17) }}
                 >
@@ -1034,7 +1034,7 @@ export function Slide11Mobile() {
                     </span>
                     {item.isDescriptive && (
                       <strong
-                        className="font-['Pretendard'] font-bold text-[#137E43] break-keep block"
+                        className="font-['Pretendard'] font-bold text-[#DC2626] break-keep block"
                         style={{
                           fontSize: mcqw(14.8),
                           lineHeight: mcqw(18.4),
@@ -1049,7 +1049,7 @@ export function Slide11Mobile() {
                 </div>
                 {!item.isDescriptive && (
                   <strong
-                    className="shrink-0 font-['Pretendard'] font-extrabold text-[#137E43] self-center"
+                    className="shrink-0 font-['Pretendard'] font-extrabold text-[#DC2626] self-center"
                     style={{ fontSize: mcqw(17) }}
                   >
                     {item.a}
