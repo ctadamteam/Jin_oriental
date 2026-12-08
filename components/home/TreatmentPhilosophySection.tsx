@@ -1,5 +1,6 @@
 import React from 'react';
 import { SectionTitle } from '../common/SectionTitle';
+import { HealthRecoveryFlow } from './HealthRecoveryFlow';
 
 const PHIL_ASSET_BASE = '/images/home/philosophy';
 
@@ -80,7 +81,7 @@ export function TreatmentPhilosophySection() {
         </div>
 
         {/* 상단 설명 문구 (Figma 807:413 — PC 25px Regular / lh 36 / ls -1.25px) */}
-        <p className="mx-auto mb-5 text-center font-normal text-[#161616] text-[15px] sm:text-[16px] md:text-[20px] lg:mb-7 lg:text-[25px] leading-[1.6] lg:leading-[36px] tracking-[-0.04em] lg:tracking-[-0.05em] break-keep">
+        <p className="mx-auto mb-6 sm:mb-7 text-center font-normal text-[#161616] text-[15px] sm:text-[16px] md:text-[20px] lg:mb-7 lg:text-[25px] leading-[1.6] lg:leading-[36px] tracking-[-0.04em] lg:tracking-[-0.05em] break-keep">
           건강과 질병 사이, 몸이 보내는 작은 신호부터 살피고
           <span className="hidden md:inline">
             <br />
@@ -89,8 +90,8 @@ export function TreatmentPhilosophySection() {
           개인의 체질과 건강 상태를 고려한 치료를 진행합니다.
         </p>
 
-        {/* 한방치료의 적절한 시기 정적 배지 (Figma 807:414 — PC 254×42, #083560, 비클릭) */}
-        <div className="mb-5 flex justify-center lg:mb-5">
+        {/* 한방치료의 적절한 시기 정적 배지 (Figma 807:414 — PC 전용 254×42, #083560, 비클릭 / 모바일은 미병 카드 내부 배치) */}
+        <div className="hidden lg:flex justify-center lg:mb-5">
           <p className="inline-flex items-center justify-center rounded-[23px] bg-[#083560] text-white font-semibold h-[38px] px-6 text-[15px] sm:text-[16px] lg:h-[42px] lg:w-[254px] lg:px-0 lg:text-[22px] lg:leading-[25px] tracking-[-0.04em] lg:tracking-[-0.05em]">
             한방치료의 적절한 시기
           </p>
@@ -454,9 +455,23 @@ export function TreatmentPhilosophySection() {
               </h3>
             </article>
 
-            {/* 2. 미병(未病) / 반건강 (半健康) 카드 — 라운드 박스 없이 플랫 배경 위 6개 증상 */}
+            {/* 2. 미병(未病) / 반건강 (半健康) 카드 — 타이틀 최상단 → 한방치료의 적절한 시기 배지 → 6개 증상 */}
             <article className="rounded-[12px] bg-[#BBCFE7] px-5 py-5 sm:px-7 sm:py-6">
-              <ul className="mb-5 grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-3.5">
+              <h3 className="text-center text-[16px] min-[360px]:text-[18px] sm:text-[20px] leading-[1.35] tracking-[-0.05em] text-[#083560]">
+                <span className="font-semibold">미병</span>
+                <span className="font-normal">(未病)</span>
+                <span className="font-semibold"> / 반건강</span>
+                <span className="font-normal"> (半健康)</span>
+              </h3>
+
+              {/* 한방치료의 적절한 시기 정적 배지 (모바일 전용 — 미병/반건강 바로 아래, 1번 B안 크기 유지, 비클릭) */}
+              <div className="mt-2.5 flex justify-center">
+                <p className="inline-flex h-[36px] items-center justify-center rounded-[23px] bg-[#083560] px-5 text-[14.5px] font-semibold tracking-[-0.04em] text-white sm:h-[38px] sm:px-6 sm:text-[15px]">
+                  한방치료의 적절한 시기
+                </p>
+              </div>
+
+              <ul className="mt-5 grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-3.5">
                 {SYMPTOMS.map((symptom) => (
                   <li
                     key={symptom.id}
@@ -480,13 +495,6 @@ export function TreatmentPhilosophySection() {
                   </li>
                 ))}
               </ul>
-
-              <h3 className="text-center text-[17px] sm:text-[19px] leading-[1.35] tracking-[-0.05em] text-[#083560]">
-                <span className="font-semibold">미병</span>
-                <span className="font-normal">(未病)</span>
-                <span className="font-semibold"> / 반건강</span>
-                <span className="font-normal"> (半健康)</span>
-              </h3>
             </article>
 
             {/* 3. 질병 (Disease) 카드 — 아이콘+문구 좌측 정렬 (+20% 확대·간격 밀착, 건강 카드와 동일 축) */}
@@ -600,6 +608,9 @@ export function TreatmentPhilosophySection() {
             </div>
           </div>
         </div>
+
+        {/* 신규 추가 인포그래픽 (Figma 845:21 [추가부분] — 회복 경로 3D 아이콘 하단 삽입) */}
+        <HealthRecoveryFlow />
       </div>
     </section>
   );

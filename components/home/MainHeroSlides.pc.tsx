@@ -1061,7 +1061,7 @@ export function Slide11Pc() {
               </span>
               <strong
                 className={`font-['Pretendard'] font-extrabold ${
-                  item.isNo ? 'text-[#5B9FDB]' : 'text-[#137E43]'
+                  item.isNo ? 'text-[#5B9FDB]' : 'text-[#DC2626]'
                 }`}
                 style={{
                   fontSize: cqw(30),
@@ -1116,7 +1116,7 @@ export function Slide11Pc() {
                   {item.q}
                 </span>
                 <strong
-                  className={`font-['Pretendard'] text-[#137E43] ${
+                  className={`font-['Pretendard'] text-[#DC2626] ${
                     item.isDescriptive ? 'font-bold' : 'font-extrabold'
                   }`}
                   style={{
