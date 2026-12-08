@@ -43,7 +43,8 @@ const NOVEMBER_13_UPDATED_PATHS = new Set([
 ]);
 
 const RECENT_CONTENT_DATES = new Map([
-  ['/', '2026-12-03'],
+  ['/', '2026-12-07'],
+  ['/immunity-tonic/autonomic', '2026-12-07'],
   ['/events', '2026-12-03'],
   ['/events/sonbal-ttasumjeong', '2026-12-03'],
   ['/about/diet-system', '2026-11-20'],

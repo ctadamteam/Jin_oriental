@@ -148,6 +148,11 @@ const STATIC_PAGES: readonly PageMetadataInput[] = [
     description: '진한의원 피부 클리닉의 매선·실리프팅 프로그램을 소개합니다. 눈가, 팔자, 얼굴 윤곽 등 부위별 시술 구성과 피부 관리 안내를 확인하세요.',
   },
   {
+    path: '/immunity-tonic/autonomic',
+    title: '자율신경실조증 | 면역·보약클리닉 | 진한의원',
+    description: '교감신경과 부교감신경의 균형이 무너지며 나타나는 자율신경실조증의 이상신호, 유형, HRV 검사, 수승화강 및 맞춤 한방 관리를 안내합니다.',
+  },
+  {
     path: '/immunity-tonic/thyroid',
     title: '갑상선기능저하증 | 진한의원',
     description: '갑상선기능저하증의 원인과 증상, 검사 및 관리 정보를 소개합니다. 진한의원에서 안내하는 단계별 상담, 한방 프로그램과 관련 연구 자료를 확인하세요.',

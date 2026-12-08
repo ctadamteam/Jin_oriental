@@ -1,0 +1,1844 @@
+/*
+ * 면역·보약클리닉 — 자율신경실조증 상세페이지 전용 스타일
+ * Figma 원본: 809:552 / 809:553 (주요 콘텐츠 1440px → 홈페이지 적용 1000px)
+ * 원칙: CSS zoom / transform: scale() 미사용 — 모든 PC 치수를 --an-u(1000px / 1440 = 69.4444%)로 직접 계산
+ */
+
+.an-page {
+  --an-u: calc(1000px / 1440);
+  --an-navy: #083560;
+  --an-soft-blue: #bbcfe7;
+  --an-pale-blue: #c3d6ed;
+  --an-mid-blue: #5d88b2;
+  --an-hero-bg: #bcd0e8;
+  --an-gray-bg: #f4f4f4;
+  --an-soft-bg: #f8f8f8;
+  --an-charcoal: #161616;
+  width: 100%;
+  background-color: #ffffff;
+  color: var(--an-charcoal);
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.an-page *,
+.an-page *::before,
+.an-page *::after {
+  box-sizing: border-box;
+}
+
+.an-page__content {
+  width: 1000px;
+  margin: 0 auto;
+  padding-bottom: calc(215 * var(--an-u));
+}
+
+.an-pc-br {
+  display: inline;
+}
+
+.an-fw-600 {
+  font-weight: 600;
+}
+
+.an-fw-700 {
+  font-weight: 700;
+}
+
+/* =========================================================
+   상단 페이지 헤더 (809:861, 809:860)
+   ========================================================= */
+.an-top-header {
+  position: relative;
+  width: 100%;
+  height: calc(84 * var(--an-u));
+  padding-top: calc(22 * var(--an-u));
+}
+
+.an-top-header__title {
+  margin: 0;
+  font-family: "Nanum Myeongjo", "Noto Serif KR", serif;
+  font-weight: 400;
+  font-size: calc(40 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-2 * var(--an-u));
+  color: #000000;
+  text-align: left;
+}
+
+.an-top-header__divider {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* =========================================================
+   공통 섹션 타이틀 & 본문
+   ========================================================= */
+.an-sec-title {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(70 * var(--an-u));
+  line-height: calc(83.54 * var(--an-u));
+  letter-spacing: calc(-3.5 * var(--an-u));
+  color: #000000;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.an-sec-title strong {
+  font-weight: 700;
+}
+
+.an-body-text {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* =========================================================
+   SECTION 01 — 자율신경실조증 히어로 (809:554)
+   ========================================================= */
+.an-hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: calc(588 * var(--an-u));
+  margin-top: calc(12 * var(--an-u));
+  background-color: var(--an-hero-bg);
+}
+
+.an-hero__photo-wrap {
+  position: relative;
+  width: calc(852 * var(--an-u));
+  height: calc(588 * var(--an-u));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.an-hero__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 809:562: Figma x=189 (-51px 투명 여백 포함, 실제 글자는 사진 내부 좌상단 시작) */
+.an-hero__logo {
+  position: absolute;
+  left: calc(-51 * var(--an-u));
+  top: 0;
+  z-index: 2;
+  display: block;
+  width: calc(310 * var(--an-u));
+  height: calc(104 * var(--an-u));
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-hero__panel {
+  position: relative;
+  width: calc(588 * var(--an-u));
+  height: calc(588 * var(--an-u));
+  flex-shrink: 0;
+  padding: calc(46 * var(--an-u)) calc(42 * var(--an-u)) calc(32 * var(--an-u)) calc(75 * var(--an-u));
+  background-color: var(--an-navy);
+  text-align: left;
+}
+
+.an-hero__kicker {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(38 * var(--an-u));
+  line-height: calc(45.35 * var(--an-u));
+  letter-spacing: calc(-1.9 * var(--an-u));
+  color: var(--an-pale-blue);
+  white-space: nowrap;
+}
+
+.an-hero__title {
+  margin: calc(4 * var(--an-u)) 0 0;
+  font-weight: 800;
+  font-size: calc(68 * var(--an-u));
+  line-height: calc(75 * var(--an-u));
+  letter-spacing: calc(-3.4 * var(--an-u));
+  white-space: nowrap;
+}
+
+.an-hero__title-line1 {
+  display: block;
+  color: var(--an-soft-blue);
+}
+
+.an-hero__title-line2 {
+  display: block;
+  color: #ffffff;
+}
+
+.an-hero__desc {
+  margin: calc(24 * var(--an-u)) 0 0;
+  width: calc(455 * var(--an-u));
+  font-weight: 400;
+  font-size: calc(25 * var(--an-u));
+  line-height: calc(38 * var(--an-u));
+  letter-spacing: calc(-1.25 * var(--an-u));
+  color: var(--an-pale-blue);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.an-hero__desc--second {
+  margin-top: calc(18 * var(--an-u));
+}
+
+/* =========================================================
+   SECTION 02 — 우리 몸의 균형을 조절하는 자율신경계 (810:864)
+   ========================================================= */
+.an-sec02 {
+  width: calc(1268 * var(--an-u));
+  margin: calc(132 * var(--an-u)) auto 0;
+}
+
+.an-sec02__leads {
+  margin-top: calc(50 * var(--an-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(21 * var(--an-u));
+}
+
+.an-sec02__leads .an-body-text {
+  color: #000000;
+}
+
+.an-sec02__compare-box {
+  margin-top: calc(39 * var(--an-u));
+  width: 100%;
+  min-height: calc(983 * var(--an-u));
+  padding: calc(55 * var(--an-u)) calc(65 * var(--an-u)) calc(72 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: var(--an-soft-bg);
+}
+
+.an-sec02__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(481 * var(--an-u));
+  height: calc(78 * var(--an-u));
+  margin: 0 auto;
+  border-radius: calc(39 * var(--an-u));
+  background-color: var(--an-navy);
+  font-weight: 600;
+  font-size: calc(40 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-2 * var(--an-u));
+  color: #ffffff;
+  text-align: center;
+}
+
+.an-sec02__compare-lead {
+  margin-top: calc(31 * var(--an-u));
+  color: #000000;
+}
+
+.an-sec02__cards {
+  margin-top: calc(43 * var(--an-u));
+  display: grid;
+  grid-template-columns: repeat(2, calc(555 * var(--an-u)));
+  justify-content: center;
+  gap: calc(32 * var(--an-u));
+}
+
+.an-nervous-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: calc(604 * var(--an-u));
+  padding-bottom: calc(27 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: #ffffff;
+  box-shadow: calc(4 * var(--an-u)) calc(4 * var(--an-u)) calc(10 * var(--an-u)) rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.an-nervous-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(73 * var(--an-u));
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+}
+
+.an-nervous-card--sympathetic .an-nervous-card__header {
+  background-color: var(--an-navy);
+  color: #ffffff;
+}
+
+.an-nervous-card--parasympathetic .an-nervous-card__header {
+  background-color: var(--an-soft-blue);
+  color: var(--an-navy);
+}
+
+.an-nervous-card__gauge {
+  display: block;
+  width: calc(275 * var(--an-u));
+  height: calc(248 * var(--an-u));
+  margin-top: calc(9 * var(--an-u));
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Figma 원본: 게이지 하단(2202)과 "신경 과열"(2172) 간격이 -30px 중첩 배치 */
+.an-nervous-card__state {
+  margin: calc(-30 * var(--an-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+  text-align: center;
+}
+
+.an-nervous-card__arrow {
+  display: block;
+  width: calc(22 * var(--an-u));
+  height: calc(24 * var(--an-u));
+  margin: calc(4 * var(--an-u)) auto 0;
+  pointer-events: none;
+}
+
+.an-nervous-card__effect {
+  margin: calc(6 * var(--an-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+  text-align: center;
+}
+
+.an-nervous-card__symptoms {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(507 * var(--an-u));
+  min-height: calc(130 * var(--an-u));
+  margin-top: calc(13 * var(--an-u));
+  padding: calc(16 * var(--an-u)) calc(18 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: var(--an-soft-bg);
+}
+
+.an-nervous-card__symptoms p {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(30 * var(--an-u));
+  line-height: calc(45 * var(--an-u));
+  letter-spacing: calc(-1.5 * var(--an-u));
+  color: var(--an-charcoal);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 03 — 몸 곳곳에서 나타나는 이상신호 (809:605)
+   ========================================================= */
+.an-sec03 {
+  width: 100%;
+  margin-top: calc(144 * var(--an-u));
+}
+
+.an-sec03__sub {
+  margin-top: calc(53 * var(--an-u));
+}
+
+.an-sec03__grid {
+  margin-top: calc(32 * var(--an-u));
+  display: grid;
+  grid-template-columns: repeat(2, calc(703 * var(--an-u)));
+  justify-content: space-between;
+  row-gap: calc(36 * var(--an-u));
+  column-gap: calc(34 * var(--an-u));
+}
+
+.an-signal-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: calc(235 * var(--an-u));
+  padding: calc(38 * var(--an-u)) calc(224 * var(--an-u)) calc(38 * var(--an-u)) calc(45 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: var(--an-soft-bg);
+}
+
+.an-signal-card__copy {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.an-signal-card__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+}
+
+.an-signal-card__desc {
+  margin: calc(4 * var(--an-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+  word-break: keep-all;
+}
+
+/* Figma 개별 PNG에 opacity 0.2가 이미 베이킹되어 있으므로 CSS opacity는 1 유지 */
+.an-signal-card__icon {
+  position: absolute;
+  right: calc(35 * var(--an-u));
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(177 * var(--an-u));
+  height: calc(189 * var(--an-u));
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================
+   SECTION 04 — 자율신경실조증에 취약한 5가지 유형 (835:64)
+   ========================================================= */
+.an-sec04 {
+  width: 100%;
+  margin-top: calc(174 * var(--an-u));
+  padding: calc(136 * var(--an-u)) calc(44 * var(--an-u)) calc(157 * var(--an-u));
+  background-color: var(--an-gray-bg);
+}
+
+.an-sec04__lead {
+  margin-top: calc(67 * var(--an-u));
+}
+
+.an-sec04__list {
+  margin-top: calc(35 * var(--an-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(15 * var(--an-u));
+}
+
+.an-type-card {
+  width: 100%;
+  padding: calc(51 * var(--an-u)) calc(53 * var(--an-u)) calc(50 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: #ffffff;
+  /* Figma OVERLAY drop shadow (4, 4, blur 10) 시각 등가값 */
+  box-shadow: calc(4 * var(--an-u)) calc(4 * var(--an-u)) calc(10 * var(--an-u)) rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+.an-type-card--tall {
+  min-height: calc(255 * var(--an-u));
+}
+
+.an-type-card--compact {
+  display: flex;
+  align-items: center;
+  min-height: calc(151 * var(--an-u));
+  padding-top: calc(40 * var(--an-u));
+  padding-bottom: calc(40 * var(--an-u));
+}
+
+.an-type-card--medium {
+  min-height: calc(210 * var(--an-u));
+}
+
+.an-type-card__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(40 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-2 * var(--an-u));
+  color: var(--an-navy);
+  word-break: keep-all;
+}
+
+.an-type-card__desc {
+  margin: calc(9 * var(--an-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 05 — 지속되는 긴장, 무너지는 자율신경의 균형 (835:105)
+   ========================================================= */
+.an-sec05 {
+  width: 100%;
+  margin-top: calc(125 * var(--an-u));
+}
+
+.an-sec05__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(604 * var(--an-u));
+  height: calc(66 * var(--an-u));
+  margin: calc(65 * var(--an-u)) auto 0;
+  border-radius: calc(33 * var(--an-u));
+  background-color: var(--an-navy);
+  font-weight: 500;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: #ffffff;
+  text-align: center;
+}
+
+.an-sec05__badge-accent {
+  font-weight: 600;
+  color: var(--an-soft-blue);
+}
+
+.an-sec05__steps {
+  margin-top: calc(46 * var(--an-u));
+  display: grid;
+  grid-template-columns: repeat(5, calc(270 * var(--an-u)));
+  justify-content: space-between;
+  gap: calc(22 * var(--an-u));
+}
+
+.an-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: calc(491 * var(--an-u));
+  padding: calc(28 * var(--an-u)) calc(14 * var(--an-u)) calc(28 * var(--an-u));
+  border-radius: calc(14 * var(--an-u));
+  background-color: var(--an-gray-bg);
+  text-align: center;
+}
+
+.an-step-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(241 * var(--an-u));
+}
+
+.an-step-card__icon {
+  display: block;
+  height: calc(241 * var(--an-u));
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-step-card__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.an-step-card__num {
+  margin: calc(12 * var(--an-u)) 0 0;
+  font-weight: 600;
+  font-size: calc(30 * var(--an-u));
+  line-height: calc(30 * var(--an-u));
+  letter-spacing: calc(-1.5 * var(--an-u));
+  color: var(--an-navy);
+}
+
+.an-step-card__label {
+  margin: calc(42 * var(--an-u)) 0 0;
+  font-weight: 500;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(45 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+.an-step-card__label--tight {
+  letter-spacing: calc(-2.8 * var(--an-u));
+}
+
+.an-step-card__label--3lines {
+  margin-top: calc(19 * var(--an-u));
+}
+
+.an-sec05__notes {
+  margin-top: calc(65 * var(--an-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(27 * var(--an-u));
+}
+
+/* =========================================================
+   SECTION 06 — 내 몸의 자율신경 균형, 검사로 확인합니다 (835:149)
+   ========================================================= */
+.an-sec06 {
+  width: 100%;
+  min-height: calc(1110 * var(--an-u));
+  margin-top: calc(143 * var(--an-u));
+  padding: calc(145 * var(--an-u)) calc(62 * var(--an-u)) calc(106 * var(--an-u)) calc(26 * var(--an-u));
+  background-color: var(--an-soft-bg);
+}
+
+.an-sec06__body {
+  display: flex;
+  align-items: flex-start;
+  margin-top: calc(-30 * var(--an-u));
+}
+
+/* 좌측 검사 사진(520×721) + 결과지(308×434) 중첩 영역 (총 폭 614px) */
+.an-sec06__visual {
+  position: relative;
+  width: calc(614 * var(--an-u));
+  height: calc(721 * var(--an-u));
+  flex-shrink: 0;
+}
+
+.an-sec06__photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: block;
+  width: calc(520 * var(--an-u));
+  height: calc(721 * var(--an-u));
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-sec06__report {
+  position: absolute;
+  left: calc(306 * var(--an-u));
+  top: calc(116 * var(--an-u));
+  z-index: 2;
+  display: block;
+  width: calc(308 * var(--an-u));
+  height: calc(434 * var(--an-u));
+  object-fit: cover;
+  box-shadow: 0 calc(8 * var(--an-u)) calc(24 * var(--an-u)) rgba(8, 53, 96, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-sec06__copy {
+  margin-left: calc(59 * var(--an-u));
+  padding-top: calc(104 * var(--an-u));
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.an-sec06__name {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(50 * var(--an-u));
+  line-height: calc(65 * var(--an-u));
+  letter-spacing: calc(-2.5 * var(--an-u));
+  color: var(--an-navy);
+  word-break: keep-all;
+}
+
+.an-sec06__desc {
+  margin: calc(40 * var(--an-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+.an-sec06__duration {
+  display: flex;
+  align-items: center;
+  margin-top: calc(14 * var(--an-u));
+}
+
+.an-sec06__clock-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(52 * var(--an-u));
+  height: calc(52 * var(--an-u));
+  border-radius: 50%;
+  background-color: var(--an-navy);
+  flex-shrink: 0;
+}
+
+.an-sec06__clock-icon {
+  display: block;
+  width: calc(41 * var(--an-u));
+  height: calc(41 * var(--an-u));
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-sec06__duration-label {
+  margin-left: calc(9 * var(--an-u));
+  font-weight: 700;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-navy);
+}
+
+.an-sec06__duration-value {
+  margin-left: calc(21 * var(--an-u));
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+}
+
+/* =========================================================
+   SECTION 07 — 자율신경실조증의 증상 (835:162)
+   ========================================================= */
+.an-sec07 {
+  width: calc(1409 * var(--an-u));
+  margin: calc(142 * var(--an-u)) auto 0;
+}
+
+/* 7개 POINT 카드: 1행 4개 + 2행 3개 중앙 정렬 */
+.an-sec07__points {
+  margin-top: calc(72 * var(--an-u));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: calc(15 * var(--an-u));
+  row-gap: calc(17 * var(--an-u));
+}
+
+.an-point-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(341 * var(--an-u));
+  min-height: calc(453 * var(--an-u));
+  padding: calc(48 * var(--an-u)) calc(12 * var(--an-u)) calc(28 * var(--an-u));
+  border-radius: calc(14 * var(--an-u));
+  background-color: var(--an-gray-bg);
+  text-align: center;
+}
+
+.an-point-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(220 * var(--an-u));
+}
+
+.an-point-card__icon {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-point-card__num {
+  margin: calc(24 * var(--an-u)) 0 0;
+  font-weight: 600;
+  font-size: calc(30 * var(--an-u));
+  line-height: calc(30 * var(--an-u));
+  letter-spacing: calc(-1.5 * var(--an-u));
+  color: var(--an-navy);
+}
+
+.an-point-card__title {
+  margin: calc(10 * var(--an-u)) 0 0;
+  font-weight: 600;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(42 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+.an-point-card__title--single {
+  margin-top: calc(26 * var(--an-u));
+}
+
+.an-point-card__sub {
+  display: block;
+  margin-top: calc(4 * var(--an-u));
+  font-weight: 600;
+  font-size: calc(25 * var(--an-u));
+  line-height: calc(33 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: #000000;
+  white-space: nowrap;
+}
+
+/* 심장열·심기허 원형 교차 인포그래픽 (836:239 — 1000×600 비례 동기화) */
+.an-venn {
+  --an-vu: calc(100cqw / 1000);
+  position: relative;
+  width: calc(1000 * var(--an-u));
+  margin: calc(108 * var(--an-u)) auto 0;
+  container-type: inline-size;
+}
+
+.an-venn__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 600;
+}
+
+.an-venn__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.an-venn__col {
+  position: absolute;
+  top: calc(160 * var(--an-vu));
+  z-index: 1;
+  width: calc(328 * var(--an-vu));
+  text-align: center;
+}
+
+.an-venn__col--left {
+  left: calc(44 * var(--an-vu));
+}
+
+.an-venn__col--right {
+  left: calc(632 * var(--an-vu));
+}
+
+.an-venn__name {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(50 * var(--an-vu));
+  line-height: calc(60 * var(--an-vu));
+  letter-spacing: calc(-2.5 * var(--an-vu));
+}
+
+.an-venn__hanja {
+  margin: calc(10 * var(--an-vu)) 0 0;
+  font-weight: 600;
+  font-size: calc(35 * var(--an-vu));
+  line-height: calc(35 * var(--an-vu));
+  letter-spacing: calc(-1.75 * var(--an-vu));
+}
+
+.an-venn__rule {
+  width: 100%;
+  height: 1px;
+  margin: calc(31 * var(--an-vu)) 0 calc(22 * var(--an-vu));
+  border: 0;
+}
+
+.an-venn__desc {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(40 * var(--an-vu));
+  line-height: calc(50 * var(--an-vu));
+  letter-spacing: calc(-2 * var(--an-vu));
+}
+
+.an-venn__tag {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(40 * var(--an-vu));
+  line-height: calc(50 * var(--an-vu));
+  letter-spacing: calc(-2 * var(--an-vu));
+}
+
+.an-venn__col--left .an-venn__name,
+.an-venn__col--left .an-venn__hanja,
+.an-venn__col--left .an-venn__desc {
+  color: var(--an-charcoal);
+}
+
+.an-venn__col--left .an-venn__rule {
+  background-color: var(--an-navy);
+}
+
+.an-venn__col--left .an-venn__tag {
+  color: var(--an-navy);
+}
+
+.an-venn__col--right .an-venn__name,
+.an-venn__col--right .an-venn__hanja,
+.an-venn__col--right .an-venn__desc {
+  color: #ffffff;
+}
+
+.an-venn__col--right .an-venn__rule {
+  background-color: #ffffff;
+}
+
+.an-venn__col--right .an-venn__tag {
+  color: var(--an-soft-blue);
+}
+
+.an-venn__center {
+  position: absolute;
+  left: calc(400 * var(--an-vu));
+  top: calc(240 * var(--an-vu));
+  z-index: 1;
+  width: calc(200 * var(--an-vu));
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(50 * var(--an-vu));
+  line-height: calc(60 * var(--an-vu));
+  letter-spacing: calc(-2.5 * var(--an-vu));
+  color: #ffffff;
+  text-align: center;
+}
+
+/* 하단 심장열·심기허 비교 카드 (836:216, 836:228) */
+.an-sec07__compare {
+  margin-top: calc(64 * var(--an-u));
+  display: grid;
+  grid-template-columns: repeat(2, calc(680 * var(--an-u)));
+  justify-content: center;
+  gap: calc(34 * var(--an-u));
+}
+
+.an-heart-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(598 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.an-heart-card--heart-heat {
+  border: 1px solid var(--an-soft-blue);
+}
+
+.an-heart-card--heart-deficiency {
+  border: 1px solid var(--an-navy);
+}
+
+.an-heart-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(82 * var(--an-u));
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(40 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-2 * var(--an-u));
+}
+
+.an-heart-card--heart-heat .an-heart-card__header {
+  background-color: var(--an-soft-blue);
+  color: #000000;
+}
+
+.an-heart-card--heart-deficiency .an-heart-card__header {
+  background-color: var(--an-navy);
+  color: #ffffff;
+}
+
+.an-heart-card__list {
+  margin: 0;
+  padding: 0 calc(16 * var(--an-u));
+  list-style: none;
+  flex: 1;
+}
+
+.an-heart-card__item {
+  padding: calc(36 * var(--an-u)) calc(25 * var(--an-u));
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+.an-heart-card__item:last-child {
+  border-bottom: 0;
+}
+
+.an-heart-card__item-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+}
+
+.an-heart-card__item-desc {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: var(--an-charcoal);
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 08 — 몸의 균형을 잡는 핵심, 수승화강 (836:259)
+   ========================================================= */
+.an-sec08 {
+  width: 100%;
+  min-height: calc(1600 * var(--an-u));
+  margin-top: calc(169 * var(--an-u));
+  padding: calc(145 * var(--an-u)) calc(81 * var(--an-u)) calc(139 * var(--an-u));
+  background-color: var(--an-navy);
+  color: #ffffff;
+}
+
+.an-sec08 .an-sec-title {
+  color: #ffffff;
+}
+
+.an-sec08__title-accent {
+  color: var(--an-soft-blue);
+}
+
+.an-sec08__lead {
+  margin-top: calc(63 * var(--an-u));
+  color: #ffffff;
+}
+
+.an-sec08__lead-accent {
+  font-weight: 600;
+  color: var(--an-soft-blue);
+}
+
+.an-sec08__card {
+  width: calc(1278 * var(--an-u));
+  max-width: 100%;
+  min-height: calc(678 * var(--an-u));
+  margin: calc(52 * var(--an-u)) auto 0;
+  padding: calc(35 * var(--an-u)) calc(29 * var(--an-u)) calc(42 * var(--an-u));
+  border-radius: calc(10 * var(--an-u));
+  background-color: #ffffff;
+}
+
+/* 836:265 원본 비율 1220×509 (기존 susunghwagang.png 상단 83.53% 크롭 재현) */
+.an-sec08__img-wrap {
+  width: 100%;
+  aspect-ratio: 1220 / 509;
+  overflow: hidden;
+}
+
+.an-sec08__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-sec08__labels {
+  margin-top: calc(18 * var(--an-u));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.an-sec08__label {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(40 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-2 * var(--an-u));
+  color: #000000;
+  text-align: center;
+}
+
+.an-sec08__bottom-desc {
+  margin-top: calc(55 * var(--an-u));
+  color: #ffffff;
+}
+
+/* =========================================================
+   SECTION 09 — 무너진 균형을 되찾기 위한 한방 관리 (809:828)
+   ========================================================= */
+.an-sec09 {
+  width: calc(1323 * var(--an-u));
+  margin: calc(171 * var(--an-u)) auto 0;
+}
+
+.an-sec09__lead {
+  margin-top: calc(41 * var(--an-u));
+}
+
+.an-sec09__list {
+  margin-top: calc(34 * var(--an-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(23 * var(--an-u));
+}
+
+.an-treatment-row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: calc(395 * var(--an-u));
+}
+
+.an-treatment-row__img-wrap {
+  width: calc(565 * var(--an-u));
+  height: calc(395 * var(--an-u));
+  flex-shrink: 0;
+  border-radius: calc(10 * var(--an-u));
+  overflow: hidden;
+  background-color: #f2f1f1;
+}
+
+.an-treatment-row__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.an-treatment-row__copy {
+  margin-left: calc(41 * var(--an-u));
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.an-treatment-row__name {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(50 * var(--an-u));
+  line-height: calc(59.67 * var(--an-u));
+  letter-spacing: calc(-2.5 * var(--an-u));
+  color: #000000;
+}
+
+.an-treatment-row__desc {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--an-u));
+  line-height: calc(50 * var(--an-u));
+  letter-spacing: calc(-1.75 * var(--an-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+.an-treatment-row__line {
+  display: inline;
+}
+
+/* =========================================================
+   모바일 & 태블릿 반응형 (@media max-width: 1023px)
+   결정 2 적용: SEC 02 A안(1열→태블릿 2열), SEC 05 A안(세로형 가로 바 5행)
+   ========================================================= */
+@media (max-width: 1023px) {
+  .an-page__content {
+    width: 100%;
+    max-width: none;
+    padding: 0 0 64px;
+  }
+
+  .an-pc-br {
+    display: none;
+  }
+
+  /* 상단 헤더 */
+  .an-top-header {
+    width: 100%;
+    height: auto;
+    padding: 18px 20px 14px;
+  }
+
+  .an-top-header__title {
+    font-size: clamp(20px, 5vw, 26px);
+    line-height: 1.35;
+    letter-spacing: -0.9px;
+  }
+
+  /* 공통 타이틀 & 본문 */
+  .an-sec-title {
+    font-size: clamp(25px, 6.4vw, 36px);
+    line-height: 1.28;
+    letter-spacing: -1.2px;
+  }
+
+  .an-body-text {
+    font-size: clamp(15px, 3.8vw, 18px);
+    line-height: 1.62;
+    letter-spacing: -0.5px;
+  }
+
+  /* SEC 01 히어로 (풀폭 상하 스택) */
+  .an-hero {
+    flex-direction: column;
+    height: auto;
+    margin-top: 10px;
+  }
+
+  .an-hero__photo-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 852 / 588;
+  }
+
+  .an-hero__logo {
+    left: -5.98%;
+    top: 0;
+    width: 36.38%;
+    height: auto;
+    aspect-ratio: 310 / 104;
+  }
+
+  .an-hero__panel {
+    width: 100%;
+    height: auto;
+    padding: 30px 20px 36px;
+  }
+
+  .an-hero__kicker {
+    font-size: clamp(16px, 4.2vw, 22px);
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+    white-space: normal;
+  }
+
+  .an-hero__title {
+    margin-top: 8px;
+    font-size: clamp(28px, 7.2vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+    white-space: normal;
+  }
+
+  .an-hero__desc {
+    width: 100%;
+    margin-top: 18px;
+    font-size: clamp(14.5px, 3.7vw, 17px);
+    line-height: 1.6;
+    letter-spacing: -0.45px;
+  }
+
+  .an-hero__desc--second {
+    margin-top: 12px;
+  }
+
+  /* SEC 02 자율신경계 (결정 2 A안: 모바일 1열, 태블릿 640px+ 2열) */
+  .an-sec02 {
+    width: 100%;
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  .an-sec02__leads {
+    margin-top: 24px;
+    gap: 14px;
+  }
+
+  .an-sec02__compare-box {
+    margin-top: 28px;
+    min-height: 0;
+    padding: 28px 16px 32px;
+    border-radius: 12px;
+  }
+
+  .an-sec02__badge {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: clamp(16px, 4.2vw, 22px);
+    line-height: 1.3;
+    letter-spacing: -0.7px;
+  }
+
+  .an-sec02__compare-lead {
+    margin-top: 16px;
+  }
+
+  .an-sec02__cards {
+    margin-top: 24px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .an-nervous-card {
+    min-height: 0;
+    padding-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .an-nervous-card__header {
+    height: 48px;
+    font-size: clamp(17px, 4.4vw, 20px);
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+  }
+
+  .an-nervous-card__gauge {
+    width: 148px;
+    height: 133px;
+    margin-top: 8px;
+  }
+
+  .an-nervous-card__state {
+    margin-top: -14px;
+    font-size: clamp(16px, 4.2vw, 19px);
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+  }
+
+  .an-nervous-card__arrow {
+    width: 16px;
+    height: 18px;
+    margin-top: 4px;
+  }
+
+  .an-nervous-card__effect {
+    margin-top: 4px;
+    font-size: clamp(16px, 4.2vw, 19px);
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+  }
+
+  .an-nervous-card__symptoms {
+    width: calc(100% - 28px);
+    min-height: 0;
+    margin-top: 12px;
+    padding: 14px 14px;
+    border-radius: 8px;
+  }
+
+  .an-nervous-card__symptoms p {
+    font-size: clamp(14px, 3.6vw, 16px);
+    line-height: 1.5;
+    letter-spacing: -0.45px;
+  }
+
+  /* SEC 03 이상신호 (모바일 1열 × 8행) */
+  .an-sec03 {
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  .an-sec03__sub {
+    margin-top: 14px;
+  }
+
+  .an-sec03__grid {
+    margin-top: 24px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .an-signal-card {
+    min-height: 108px;
+    padding: 18px 98px 18px 20px;
+    border-radius: 10px;
+  }
+
+  .an-signal-card__title {
+    font-size: clamp(17px, 4.4vw, 20px);
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+  }
+
+  .an-signal-card__desc {
+    margin-top: 4px;
+    font-size: clamp(14px, 3.6vw, 16px);
+    line-height: 1.5;
+    letter-spacing: -0.45px;
+  }
+
+  .an-signal-card__icon {
+    right: 14px;
+    width: 74px;
+    height: 79px;
+  }
+
+  /* SEC 04 취약한 5유형 (풀폭 #F4F4F4) */
+  .an-sec04 {
+    margin-top: 64px;
+    padding: 52px 20px 56px;
+  }
+
+  .an-sec04__lead {
+    margin-top: 20px;
+  }
+
+  .an-sec04__list {
+    margin-top: 24px;
+    gap: 12px;
+  }
+
+  .an-type-card,
+  .an-type-card--tall,
+  .an-type-card--compact,
+  .an-type-card--medium {
+    min-height: 0;
+    padding: 20px 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .an-type-card__title {
+    font-size: clamp(16.5px, 4.3vw, 20px);
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+  }
+
+  .an-type-card__desc {
+    margin-top: 8px;
+    font-size: clamp(14.5px, 3.7vw, 16.5px);
+    line-height: 1.58;
+    letter-spacing: -0.45px;
+  }
+
+  /* SEC 05 불균형 과정 (결정 2 A안: 세로형 가로 바 카드 5행) */
+  .an-sec05 {
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  .an-sec05__badge {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin-top: 22px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: clamp(14.5px, 3.8vw, 19px);
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+  }
+
+  .an-sec05__steps {
+    margin-top: 22px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .an-step-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: 92px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .an-step-card__icon-wrap {
+    width: 68px;
+    height: 76px;
+    flex-shrink: 0;
+  }
+
+  .an-step-card__icon {
+    width: 68px !important;
+    height: 76px !important;
+  }
+
+  .an-step-card__copy {
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .an-step-card__num {
+    margin-top: 0;
+    font-size: clamp(12.5px, 3.3vw, 14px);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+  }
+
+  .an-step-card__label,
+  .an-step-card__label--tight,
+  .an-step-card__label--3lines {
+    margin-top: 5px;
+    font-size: clamp(15.5px, 4vw, 18px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+
+  .an-sec05__notes {
+    margin-top: 28px;
+    gap: 14px;
+  }
+
+  /* SEC 06 자율신경계검사 (풀폭 #F8F8F8, 중첩 구도 비례 유지) */
+  .an-sec06 {
+    min-height: 0;
+    margin-top: 64px;
+    padding: 52px 20px 56px;
+  }
+
+  .an-sec06__body {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 28px;
+  }
+
+  .an-sec06__visual {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    aspect-ratio: 614 / 721;
+  }
+
+  .an-sec06__photo {
+    width: 84.69%;
+    height: 100%;
+  }
+
+  .an-sec06__report {
+    left: 49.84%;
+    top: 16.09%;
+    width: 50.16%;
+    height: 60.19%;
+  }
+
+  .an-sec06__copy {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 28px;
+    text-align: left;
+  }
+
+  .an-sec06__name {
+    font-size: clamp(21px, 5.4vw, 28px);
+    line-height: 1.32;
+    letter-spacing: -0.9px;
+  }
+
+  .an-sec06__desc {
+    margin-top: 14px;
+    font-size: clamp(15px, 3.8vw, 17px);
+    line-height: 1.62;
+    letter-spacing: -0.45px;
+  }
+
+  .an-sec06__duration {
+    margin-top: 18px;
+  }
+
+  .an-sec06__clock-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .an-sec06__clock-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .an-sec06__duration-label,
+  .an-sec06__duration-value {
+    font-size: clamp(15px, 3.9vw, 18px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+
+  .an-sec06__duration-label {
+    margin-left: 8px;
+  }
+
+  .an-sec06__duration-value {
+    margin-left: 12px;
+  }
+
+  /* SEC 07 자율신경실조증의 증상 */
+  .an-sec07 {
+    width: 100%;
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  /* POINT 01~07: 모바일 2열 + 마지막 POINT 07 중앙 정렬 */
+  .an-sec07__points {
+    margin-top: 28px;
+    column-gap: 12px;
+    row-gap: 12px;
+  }
+
+  .an-point-card {
+    width: calc(50% - 6px);
+    min-height: 205px;
+    padding: 18px 10px 18px;
+    border-radius: 12px;
+  }
+
+  .an-point-card__icon-wrap {
+    height: 92px;
+  }
+
+  .an-point-card__icon {
+    max-width: 92px !important;
+    max-height: 92px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .an-point-card__num {
+    margin-top: 10px;
+    font-size: clamp(12px, 3.2vw, 14px);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+  }
+
+  .an-point-card__title,
+  .an-point-card__title--single {
+    margin-top: 6px;
+    font-size: clamp(14.5px, 3.8vw, 17px);
+    line-height: 1.32;
+    letter-spacing: -0.5px;
+  }
+
+  .an-point-card__sub {
+    margin-top: 3px;
+    font-size: clamp(11px, 2.9vw, 13px);
+    line-height: 1.35;
+    letter-spacing: -0.45px;
+    white-space: normal;
+  }
+
+  /* 심장열·심기허 원형 교차 인포그래픽 (모바일 폭 동기 비례 유지) */
+  .an-venn {
+    width: 100%;
+    max-width: 560px;
+    margin-top: 44px;
+  }
+
+  .an-venn__name {
+    font-size: max(14px, calc(50 * var(--an-vu)));
+  }
+
+  .an-venn__hanja {
+    font-size: max(10.5px, calc(35 * var(--an-vu)));
+  }
+
+  .an-venn__desc,
+  .an-venn__tag {
+    font-size: max(11px, calc(40 * var(--an-vu)));
+    line-height: 1.28;
+  }
+
+  .an-venn__center {
+    font-size: max(13.5px, calc(50 * var(--an-vu)));
+    line-height: 1.22;
+  }
+
+  /* 하단 심장열·심기허 비교 카드 (모바일 1열) */
+  .an-sec07__compare {
+    margin-top: 32px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .an-heart-card {
+    min-height: 0;
+    border-radius: 10px;
+  }
+
+  .an-heart-card__header {
+    height: 50px;
+    font-size: clamp(17px, 4.4vw, 20px);
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+  }
+
+  .an-heart-card__list {
+    padding: 0 14px;
+  }
+
+  .an-heart-card__item {
+    padding: 16px 6px;
+  }
+
+  .an-heart-card__item-title {
+    font-size: clamp(15.5px, 4vw, 18px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+
+  .an-heart-card__item-desc {
+    margin-top: 4px;
+    font-size: clamp(14px, 3.6vw, 16px);
+    line-height: 1.55;
+    letter-spacing: -0.45px;
+  }
+
+  /* SEC 08 수승화강 (풀폭 #083560) */
+  .an-sec08 {
+    min-height: 0;
+    margin-top: 64px;
+    padding: 52px 20px 56px;
+  }
+
+  .an-sec08__lead {
+    margin-top: 22px;
+  }
+
+  .an-sec08__card {
+    width: 100%;
+    min-height: 0;
+    margin-top: 26px;
+    padding: 16px 12px 18px;
+    border-radius: 10px;
+  }
+
+  .an-sec08__labels {
+    margin-top: 12px;
+  }
+
+  .an-sec08__label {
+    font-size: clamp(16px, 4.3vw, 22px);
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+  }
+
+  .an-sec08__bottom-desc {
+    margin-top: 24px;
+  }
+
+  /* SEC 09 한방 관리 (모바일: 이미지 → 치료명 → 설명) */
+  .an-sec09 {
+    width: 100%;
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  .an-sec09__lead {
+    margin-top: 18px;
+  }
+
+  .an-sec09__list {
+    margin-top: 28px;
+    gap: 28px;
+  }
+
+  .an-treatment-row {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .an-treatment-row__img-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 565 / 395;
+    border-radius: 10px;
+  }
+
+  .an-treatment-row__copy {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 16px !important;
+  }
+
+  .an-treatment-row__name {
+    font-size: clamp(22px, 5.5vw, 26px);
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+  }
+
+  .an-treatment-row__desc {
+    margin-top: 10px !important;
+    font-size: clamp(15px, 3.8vw, 17px);
+    line-height: 1.62;
+    letter-spacing: -0.45px;
+  }
+
+  .an-treatment-row__line {
+    letter-spacing: inherit !important;
+  }
+}
+
+/* 태블릿 보강 (640px ~ 1023px): SEC 02·03·07 비교 카드 2열 최적화 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .an-sec02__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .an-sec03__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .an-sec07__points {
+    column-gap: 14px;
+    row-gap: 14px;
+  }
+
+  .an-point-card {
+    width: calc(25% - 11px);
+  }
+
+  .an-sec07__compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .an-treatment-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .an-treatment-row__img-wrap {
+    width: 44%;
+    max-width: 340px;
+  }
+
+  .an-treatment-row__copy {
+    margin-left: 24px;
+    padding-top: 0 !important;
+  }
+}
