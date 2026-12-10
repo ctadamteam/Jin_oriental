@@ -1,5 +1,7 @@
 'use client';
 
+import { NEW_CASE_BANNERS } from './MainHeroCaseData';
+
 /**
  * PC CQW 스케일링 헬퍼:
  * PC(>=1024px)에서 1920x645 Figma 원본 캔버스 비율을 유지하면서
@@ -171,11 +173,7 @@ export const SLIDE_LABELS = [
   '4. 방송 및 언론매체 다수 출연',
   '5. 진 해독 다이어트 3단계 프로그램',
   '6. 자주 묻는 질문 (Q&A)',
-  '7. 고도비만다이어트 감량 사례',
-  '8. 출산후다이어트 감량 사례',
-  '9. 갱년기성인병다이어트 감량 사례',
-  '10. 남성뱃살다이어트 감량 사례',
-  '11. 부종하체비만다이어트 감량 사례',
+  ...NEW_CASE_BANNERS.map(({ topic }) => `${topic} 감량 사례`),
 ];
 
 /**
