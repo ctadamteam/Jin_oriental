@@ -101,12 +101,12 @@ export function Slide1Pc() {
         </h2>
       </div>
 
-      {/* 우측 본문 설명 (569:16 @(1185, 300)) */}
+      {/* 우측 본문 설명 (569:16 — 6줄 문구 반영, fontSize 25px 유지) */}
       <div
         className="absolute"
         style={{
           left: '61.719%',
-          top: '46.512%',
+          top: '44.5%',
         }}
       >
         <p
@@ -114,11 +114,11 @@ export function Slide1Pc() {
           className="font-['Pretendard'] font-normal text-black select-text cursor-text whitespace-pre-line"
           style={{
             fontSize: cqw(25),
-            lineHeight: cqw(40),
+            lineHeight: cqw(37),
             letterSpacing: cqw(-1.25),
           }}
         >
-          {'진한의원 김효진 원장도 10년 이상 꾸준히 복용하며\n똑같은 체중을 유지 중입니다.\n슬림환을 복용하면 배고픔을 힘들게 참지 않아도 되고,\n운동안해도 살이 잘 빠집니다. 유지할 때 배고플 때\n한번씩 복용하면 요요현상 크게 걱정하지 않아도 되요.'}
+          {'진한의원 김효진 원장도 10년 이상 꾸준히 복용하며\n똑같은 체중을 유지 중입니다.\n슬림환을 복용하면 식욕을 덜어주고 신진대사율과\n지방연소율을 올려서 체중조절에 도움을 줍니다.\n체중 감량 후에도 유지환을 복용하면 체중을 유지하고\n요요현상을 예방하기가 수월해집니다.'}
         </p>
       </div>
 
