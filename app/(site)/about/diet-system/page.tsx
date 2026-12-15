@@ -161,10 +161,14 @@ const RECOMMEND_LIST = [
   { num: '16', text: '나이가 많거나 평소 건강이 좋지 않음에도 체중감량이 필요한 분' },
 ];
 
-const QA_ITEMS = [
+const QA_ITEMS: { q: string; a: string | string[] }[] = [
   {
     q: '한약을 오래 복용하면 간이나 신장에 해롭지 않나요?',
-    a: '진한의원의 한약 처방은 장기간 복용을 하더라도 간, 신장 기능에 영향을 미치지 않게 안전하게\n만들었습니다. 식약처에서 간독성, 신장 독성이 보고된 약재는 쓰지 않고 있습니다. 다이어트나 만성질환\n특성상 장기적으로 관리해야 하므로 수개월~수년간 복용하더라도 안전해야 하기 때문입니다.',
+    a: [
+      '진한의원에서는 한약 처방 시 간과 신장에 미칠 수 있는 영향을 고려하여 약재를 선별하고, 개인별 건강 상태와 기저질환, 복용 중인 약물을 확인한 후 처방합니다.',
+      '다이어트나 만성질환은 장기적인 관리가 필요한 경우가 많으므로, 복용 기간 동안 건강 상태와 신체 반응을 살피며 약재의 종류와 용량을 조절합니다.',
+      '개인에 따라 이상 반응이 나타날 수 있으므로 장기 복용 시에는 정기적인 진료와 상담을 권장합니다.',
+    ],
   },
   {
     q: '갱년기, 폐경 이후에도 잘 안빠지는 뱃살이 정말 빠질까요?',
@@ -739,7 +743,17 @@ export default function DietSystemPage() {
                 </div>
                 <div className="ds-qa-item__a-row">
                   <span className="ds-qa-item__mark">A</span>
-                  <p className="ds-qa-item__a">{renderLines(item.a)}</p>
+                  {Array.isArray(item.a) ? (
+                    <div className="ds-qa-item__a-group">
+                      {item.a.map((paragraph, pIdx) => (
+                        <p key={pIdx} className="ds-qa-item__a">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="ds-qa-item__a">{renderLines(item.a)}</p>
+                  )}
                 </div>
               </article>
             ))}

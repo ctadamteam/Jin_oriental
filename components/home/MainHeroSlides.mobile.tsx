@@ -21,7 +21,7 @@ export function Slide1Mobile() {
       className="lg:hidden relative w-full aspect-[2/3] bg-[#BFD3EA] overflow-hidden flex flex-col justify-between items-center"
       style={{
         containerType: 'inline-size',
-        paddingTop: mcqw(32),
+        paddingTop: mcqw(20),
       }}
     >
       {/* 하단~우측: 여성 이미지 10% 확대 및 그라데이션 레이어(569:12) 제거 원본 적용 */}
@@ -74,9 +74,9 @@ export function Slide1Mobile() {
           <p
             className="font-['Pretendard'] text-slate-900 text-center whitespace-nowrap mx-auto"
             style={{
-              marginTop: mcqw(13),
+              marginTop: mcqw(10),
               fontSize: mcqw(16.5),
-              lineHeight: mcqw(22.5),
+              lineHeight: mcqw(21),
               letterSpacing: '-0.03em',
             }}
           >
@@ -84,11 +84,13 @@ export function Slide1Mobile() {
             <br />
             똑같은 체중을 유지 중입니다.
             <br />
-            슬림환을 복용하면 배고픔을 힘들게 참지 않아도 되고,
+            슬림환을 복용하면 식욕을 덜어주고 신진대사율과
             <br />
-            운동안해도 살이 잘 빠집니다. 유지할 때 배고플 때
+            지방연소율을 올려서 체중조절에 도움을 줍니다.
             <br />
-            한번씩 복용하면 요요현상 크게 걱정하지 않아도 되요.
+            체중 감량 후에도 유지환을 복용하면 체중을 유지하고
+            <br />
+            요요현상을 예방하기가 수월해집니다.
           </p>
         </div>
 
@@ -97,7 +99,7 @@ export function Slide1Mobile() {
           className="self-start bg-[#002D52] flex flex-col items-center shadow-md shrink-0"
           style={{
             marginLeft: mcqw(2),
-            marginTop: mcqw(31.5),
+            marginTop: mcqw(33),
             borderRadius: mcqw(12),
             padding: mcqw(7),
             gap: mcqw(6),
