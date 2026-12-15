@@ -5,21 +5,27 @@ import Link from 'next/link';
 import { useAccessibleOverlay } from './useAccessibleOverlay';
 import { MainPopupWinterEvent } from './MainPopupWinterEvent';
 
-const TAB_ORDER = [3, 0, 1, 2] as const;
+// 비대면 다이어트한약 탭 자동 종료 시점: 2026년 12월 25일 00:00 (KST, UTC+9)
+// ※ 종료 이후에도 비대면 탭 코드 및 이미지(popup_bg_3_clean.jpg, popup_3_phone.png)는 삭제되지 않고 보존됩니다.
+const REMOTE_DIET_EXPIRE_AT = Date.parse('2026-12-25T00:00:00+09:00');
+const TAB_ORDER_WITH_REMOTE = [3, 0, 1, 2] as const;
+const TAB_ORDER_WITHOUT_REMOTE = [3, 0, 1] as const;
 const AUTO_SLIDE_INTERVAL = 5000;
 const SLIDE_DURATION = 650;
 
 export default function MainPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showRemoteDietTab, setShowRemoteDietTab] = useState(true);
   const [activeTab, setActiveTab] = useState(3);
   const [outgoingTab, setOutgoingTab] = useState<number | null>(null);
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [isHideToday, setIsHideToday] = useState(false);
   const popupRef = useRef<HTMLDivElement>(null);
 
-  // 페이지 마운트 시 로컬 스토리지 확인하여 노출 여부 결정 (PC·모바일 모두 월별이벤트(3)를 첫 화면으로 노출)
+  // 페이지 마운트 시 로컬 스토리지 및 비대면 탭 만료 시점 확인 (PC·모바일 모두 월별이벤트(3)를 첫 화면으로 노출)
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
+      setShowRemoteDietTab(Date.now() < REMOTE_DIET_EXPIRE_AT);
       setActiveTab(3);
       setOutgoingTab(null);
       try {
@@ -35,22 +41,27 @@ export default function MainPopup() {
     };
   }, []);
 
-  // 5초마다 다음 카테고리로 자동 전환 (PC·모바일 공통, 마우스 호버와 무관하게 시간 경과 시 전환)
+  // 5초마다 다음 카테고리로 자동 전환 (PC·모바일 공통, 2026-12-25 00:00 KST 이후에는 비대면 탭 제외하고 3개 탭만 순환)
   useEffect(() => {
     if (!isOpen) return;
 
     const timer = window.setTimeout(() => {
-      const currentIndex = TAB_ORDER.indexOf(activeTab as (typeof TAB_ORDER)[number]);
-      const nextIndex = (currentIndex + 1) % TAB_ORDER.length;
-      const nextTab = TAB_ORDER[nextIndex];
-      setOutgoingTab(activeTab);
+      const isRemoteActive = Date.now() < REMOTE_DIET_EXPIRE_AT;
+      if (isRemoteActive !== showRemoteDietTab) {
+        setShowRemoteDietTab(isRemoteActive);
+      }
+      const tabOrder: readonly number[] = isRemoteActive ? TAB_ORDER_WITH_REMOTE : TAB_ORDER_WITHOUT_REMOTE;
+      const currentIndex = tabOrder.indexOf(activeTab);
+      const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % tabOrder.length;
+      const nextTab = tabOrder[nextIndex];
+      setOutgoingTab(isRemoteActive || activeTab !== 2 ? activeTab : null);
       setActiveTab(nextTab);
     }, AUTO_SLIDE_INTERVAL);
 
     return () => {
       window.clearTimeout(timer);
     };
-  }, [isOpen, activeTab, timerResetKey]);
+  }, [isOpen, activeTab, timerResetKey, showRemoteDietTab]);
 
   // 슬라이드 이동(650ms) 완료 후 이전 탭을 대기 위치(왼쪽 -100%)로 복귀
   useEffect(() => {
@@ -67,6 +78,14 @@ export default function MainPopup() {
 
   const handleSelectTab = (nextTab: number) => {
     setTimerResetKey((prev) => prev + 1);
+    if (nextTab === 2 && Date.now() >= REMOTE_DIET_EXPIRE_AT) {
+      setShowRemoteDietTab(false);
+      if (activeTab === 2) {
+        setOutgoingTab(null);
+        setActiveTab(3);
+      }
+      return;
+    }
     if (nextTab === activeTab) return;
     setOutgoingTab(activeTab);
     setActiveTab(nextTab);
@@ -136,7 +155,11 @@ export default function MainPopup() {
             </button>
             <button
               onClick={() => handleSelectTab(1)} aria-pressed={activeTab === 1} aria-controls="clinic-announcement-content"
-              className={`order-3 h-full lg:h-auto lg:py-5 px-2 lg:px-6 flex items-center justify-center lg:block text-center lg:text-left text-xs lg:text-sm xl:text-base font-bold tracking-tight lg:tracking-normal transition-all relative border-r border-white/10 lg:border-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] ${
+              className={`order-3 h-full lg:h-auto lg:py-5 px-2 lg:px-6 flex items-center justify-center lg:block text-center lg:text-left text-xs lg:text-sm xl:text-base font-bold tracking-tight lg:tracking-normal transition-all relative ${
+                showRemoteDietTab
+                  ? 'border-r border-white/10'
+                  : 'col-span-2 lg:col-span-1'
+              } lg:border-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] ${
                 activeTab === 1
                   ? 'bg-[#EEEFF1] text-primary-dark lg:rounded-r-none'
                   : 'text-white/70 hover:text-white'
@@ -144,16 +167,18 @@ export default function MainPopup() {
             >
               휴진안내
             </button>
-            <button
-              onClick={() => handleSelectTab(2)} aria-pressed={activeTab === 2} aria-controls="clinic-announcement-content"
-              className={`order-4 h-full lg:h-auto lg:py-5 px-2 lg:px-6 flex items-center justify-center lg:block text-center lg:text-left text-xs lg:text-sm xl:text-base font-bold tracking-tight lg:tracking-normal transition-all relative lg:border-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-4px] ${
-                activeTab === 2
-                  ? 'bg-[#EEEFF1] text-primary-dark lg:rounded-r-none'
-                  : 'text-white/70 hover:text-white'
-              }`}
-            >
-              비대면 다이어트한약
-            </button>
+            {showRemoteDietTab && (
+              <button
+                onClick={() => handleSelectTab(2)} aria-pressed={activeTab === 2} aria-controls="clinic-announcement-content"
+                className={`order-4 h-full lg:h-auto lg:py-5 px-2 lg:px-6 flex items-center justify-center lg:block text-center lg:text-left text-xs lg:text-sm xl:text-base font-bold tracking-tight lg:tracking-normal transition-all relative lg:border-none cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-4px] ${
+                  activeTab === 2
+                    ? 'bg-[#EEEFF1] text-primary-dark lg:rounded-r-none'
+                    : 'text-white/70 hover:text-white'
+                }`}
+              >
+                비대면 다이어트한약
+              </button>
+            )}
             <button
               onClick={() => handleSelectTab(3)} aria-pressed={activeTab === 3} aria-controls="clinic-announcement-content"
               className={`order-1 h-full lg:h-auto lg:py-5 px-2 lg:px-6 flex items-center justify-center lg:block text-center lg:text-left text-xs lg:text-sm xl:text-base font-bold tracking-tight lg:tracking-normal transition-all relative border-r border-b border-white/10 lg:border-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] ${
@@ -461,9 +486,10 @@ export default function MainPopup() {
             </div>
 
             {/* ============================================================
-                3. 비대면 다이어트한약 탭
+                3. 비대면 다이어트한약 탭 (2026-12-25 00:00 KST 자동 비노출, 코드·이미지 보존)
                ============================================================ */}
-            <div className={getSlidePanelClass(2)} aria-hidden={activeTab !== 2}>
+            {showRemoteDietTab && (
+              <div className={getSlidePanelClass(2)} aria-hidden={activeTab !== 2}>
               <>
                 {/* [PC 전용] 기존 레이아웃 100% 그대로 유지 */}
                 <div className="hidden lg:flex shrink-0 flex-1 w-full h-full min-h-[460px] lg:min-h-[548px] lg:p-8 xl:p-9 text-white flex-col justify-between relative overflow-hidden select-text">
@@ -602,6 +628,7 @@ export default function MainPopup() {
                 </div>
               </>
             </div>
+            )}
 
             {/* ============================================================
                 4. 월별이벤트 - 겨울이벤트 탭 (Figma 807:213)
