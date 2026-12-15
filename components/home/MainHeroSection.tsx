@@ -2,7 +2,9 @@
 
 import { BannerControls } from '../common/BannerControls';
 import { useBannerCarousel } from '../common/useBannerCarousel';
-import { CASE_BANNERS, SLIDE_LABELS } from './MainHeroShared';
+import { NEW_CASE_BANNERS } from './MainHeroCaseData';
+import { SlideNewCaseMobile, SlideNewCasePc } from './MainHeroCaseSlides';
+import { SLIDE_LABELS } from './MainHeroShared';
 import {
   Slide10Mobile,
   Slide11Mobile,
@@ -10,7 +12,6 @@ import {
   Slide2Mobile,
   Slide3Mobile,
   Slide4Mobile,
-  SlideCaseOverlayMobile,
 } from './MainHeroSlides.mobile';
 import {
   Slide10Pc,
@@ -19,7 +20,6 @@ import {
   Slide2Pc,
   Slide3Pc,
   Slide4Pc,
-  SlideCaseOverlayPc,
 } from './MainHeroSlides.pc';
 
 export function MainHeroSection() {
@@ -115,20 +115,20 @@ export function MainHeroSection() {
             <Slide11Mobile />
           </div>
 
-          {/* 7~11번 배너: 감량 사례 5종 */}
-          {CASE_BANNERS.map((caseBanner, idx) => {
+          {/* 7~11번 배너: Figma 신규 감량 사례 5종 */}
+          {NEW_CASE_BANNERS.map((caseBanner, idx) => {
             const slideIdx = 6 + idx;
             return (
               <div
-                key={caseBanner.id}
+                key={caseBanner.slideNum}
                 className="min-w-0 flex-[0_0_100%]"
                 role="group"
                 aria-roledescription="슬라이드"
                 aria-label={`${slideIdx + 1} / ${totalSlides}: ${SLIDE_LABELS[slideIdx]}`}
                 inert={selectedIndex !== slideIdx}
               >
-                <SlideCaseOverlayPc data={caseBanner} />
-                <SlideCaseOverlayMobile data={caseBanner} />
+                <SlideNewCasePc data={caseBanner} />
+                <SlideNewCaseMobile data={caseBanner} />
               </div>
             );
           })}

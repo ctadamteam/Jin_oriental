@@ -1181,6 +1181,14 @@
   margin-top: 22px;
 }
 
+.ds-qa-item__a-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+  min-width: 0;
+}
+
 .ds-qa-item__a {
   margin: 0;
   font-size: 35px;
@@ -1188,6 +1196,10 @@
   line-height: 55px;
   letter-spacing: -1.75px;
   color: #FFFFFF;
+}
+
+.ds-qa-item__a-group .ds-qa-item__a {
+  word-break: keep-all;
 }
 
 /* ==========================================================================
@@ -1977,6 +1989,10 @@
 
   .ds-qa-item__a-row {
     margin-top: 12px;
+  }
+
+  .ds-qa-item__a-group {
+    gap: 10px;
   }
 
   .ds-qa-item__a {
