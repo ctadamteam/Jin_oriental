@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useAccessibleOverlay } from './useAccessibleOverlay';
+import { MainPopupHolidayNotice } from './MainPopupHolidayNotice';
 import { MainPopupWinterEvent } from './MainPopupWinterEvent';
 
 const TAB_ORDER = [3, 0, 1, 2] as const;
@@ -345,133 +346,10 @@ export default function MainPopup() {
             </div>
 
             {/* ============================================================
-                2. 휴진안내 탭
+                2. 휴진안내 탭 — 12월 휴진 (Figma 889:114)
                ============================================================ */}
             <div className={getSlidePanelClass(1)} aria-hidden={activeTab !== 1} inert={activeTab !== 1}>
-              <div className="shrink-0 flex-1 w-full h-full min-h-[460px] lg:min-h-[548px] px-3.5 lg:px-10 py-3.5 lg:py-8 relative overflow-hidden select-text bg-[#F2ECE1] lg:bg-[#F5F2EA] flex flex-col items-center justify-center lg:justify-between gap-2.5 lg:gap-0">
-                {/* [PC 전용] 기존 전체 배경 100% 유지 */}
-                <div
-                  className="hidden lg:block absolute inset-0 bg-cover bg-center pointer-events-none select-none"
-                  style={{ backgroundImage: "url('/images/main/popup/popup_bg_2_clean.jpg')" }}
-                />
-
-                {/* [모바일 전용] 이음새나 반쯤 지워진 잔상 없이 상·하단 단풍잎이 온전히 보이는 모바일 전용 배경 */}
-                <div
-                  className="lg:hidden absolute inset-0 bg-cover bg-center pointer-events-none select-none"
-                  style={{ backgroundImage: "url('/images/main/popup/popup_bg_2_mo.jpg')" }}
-                />
-
-                {/* 상단 타이틀 영역 (모바일: 진한의원 / 10월 / 진료 및 휴진 안내 3줄 확대 구성, PC: 기존 2줄 100% 유지) */}
-                <div className="relative z-10 text-center -mt-4 mb-3.5 lg:mt-1 lg:mb-0">
-                  <p className="font-paperlogy font-normal text-[#212121] text-[20px] lg:text-[32px] xl:text-[35px] leading-none tracking-[-0.05em] mb-1 lg:mb-1.5">
-                    진한의원
-                  </p>
-                  <h3 className="font-paperlogy font-extrabold leading-[1.1] lg:leading-[1.15] tracking-[-0.05em]">
-                    <span className="text-[#D96522] block lg:inline text-[34px] min-[360px]:text-[36px] lg:text-[52px] xl:text-[60px] mb-0.5 lg:mb-0">
-                      10월
-                    </span>{' '}
-                    <span className="text-[#212121] block lg:inline text-[31px] min-[360px]:text-[33px] lg:text-[52px] xl:text-[60px]">
-                      진료 및 휴진 안내
-                    </span>
-                  </h3>
-                </div>
-
-                {/* 중앙 달력 카드 (Figma 561:57 Group 6) */}
-                <div className="relative z-10 w-full max-w-[713px] bg-white rounded-[12px] lg:rounded-[14px] shadow-[0_6px_24px_rgba(0,0,0,0.06)] px-2.5 min-[360px]:px-3.5 lg:px-6 pt-3.5 lg:pt-4 pb-4 lg:pb-5 lg:my-2">
-                  {/* 요일 헤더 */}
-                  <div className="grid grid-cols-7 text-center border-b border-black pb-2 lg:pb-2.5 text-[11px] min-[360px]:text-[12px] lg:text-[20px] font-semibold text-black tracking-[-0.05em]">
-                    <div>SUN</div>
-                    <div>MON</div>
-                    <div>TUE</div>
-                    <div>WED</div>
-                    <div>THU</div>
-                    <div>FRI</div>
-                    <div>SAT</div>
-                  </div>
-
-                  {/* 첫째 주 (10/1 ~ 10/3) */}
-                  <div className="grid grid-cols-7 text-center items-start pt-3 lg:pt-3.5">
-                    <div />
-                    <div />
-                    <div />
-                    <div />
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-normal text-black">
-                        1
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-normal text-black">
-                        2
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] rounded-full bg-[#FBE3E3] flex items-center justify-center text-[14px] lg:text-[20px] font-semibold text-[#C90303]">
-                        3
-                      </div>
-                      <span className="mt-0.5 lg:mt-1 text-[10px] min-[360px]:text-[11px] lg:text-[15px] font-semibold text-[#C90303] tracking-[-0.05em]">
-                        휴진
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* 둘째 주 (10/4 ~ 10/10) */}
-                  <div className="grid grid-cols-7 text-center items-start pt-2.5 lg:pt-2.5">
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-semibold text-[#C90303]">
-                        4
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] rounded-full bg-[#E5E7EE] flex items-center justify-center text-[14px] lg:text-[20px] font-semibold text-[#263976]">
-                        5
-                      </div>
-                      <span className="mt-0.5 lg:mt-1 text-[10px] min-[360px]:text-[11px] lg:text-[15px] font-semibold text-black leading-tight tracking-[-0.05em] whitespace-nowrap">
-                        단축진료
-                      </span>
-                      <span className="text-[9px] min-[360px]:text-[9.5px] lg:text-[12px] font-normal text-black leading-tight tracking-[-0.04em] whitespace-nowrap">
-                        09:30~14:00
-                      </span>
-                      <span className="text-[8px] min-[360px]:text-[8.5px] lg:text-[10px] font-normal text-[#777777] leading-tight tracking-[-0.04em] whitespace-nowrap">
-                        * 점심시간없이 진료
-                      </span>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-normal text-black">
-                        6
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-normal text-black">
-                        7
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-normal text-black">
-                        8
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] rounded-full bg-[#FBE3E3] flex items-center justify-center text-[14px] lg:text-[20px] font-semibold text-[#C90303]">
-                        9
-                      </div>
-                      <span className="mt-0.5 lg:mt-1 text-[10px] min-[360px]:text-[11px] lg:text-[15px] font-semibold text-[#C90303] tracking-[-0.05em]">
-                        휴진
-                      </span>
-                    </div>
-                    <div className="flex flex-col items-center">
-                      <div className="w-[34px] h-[34px] min-[360px]:w-[36px] min-[360px]:h-[36px] lg:w-[52px] lg:h-[52px] flex items-center justify-center text-[14px] lg:text-[20px] font-normal text-black">
-                        10
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 하단 안내 문구 */}
-                <p className="relative z-10 text-[13.5px] lg:text-[20px] font-normal text-[#212121] tracking-[-0.05em] text-center">
-                  진료 및 예약에 착오없으시길 바랍니다.
-                </p>
-              </div>
+              <MainPopupHolidayNotice />
             </div>
 
             {/* ============================================================
@@ -479,20 +357,20 @@ export default function MainPopup() {
                ============================================================ */}
             <div className={getSlidePanelClass(2)} aria-hidden={activeTab !== 2} inert={activeTab !== 2}>
               <>
-                {/* [PC 전용] 기존 레이아웃 100% 그대로 유지 */}
-                <div className="hidden lg:flex shrink-0 flex-1 w-full h-full min-h-[460px] lg:min-h-[548px] lg:p-8 xl:p-9 text-white flex-col justify-between relative overflow-hidden select-text">
+                {/* [PC 전용] 기존 배경 유지 + 좌측 가독성 그라데이션 보강 + 무뱃지 4단 타이포그래피 공지 */}
+                <div className="hidden lg:flex shrink-0 flex-1 w-full h-full min-h-[460px] lg:min-h-[548px] lg:px-7 lg:py-6 xl:px-9 xl:py-7 text-white flex-col justify-between relative overflow-hidden select-text">
                   <div
-                    className="absolute inset-0 bg-cover bg-center pointer-events-none select-none"
+                    className="absolute inset-0 bg-cover bg-[position:30%_center] xl:bg-center pointer-events-none select-none"
                     style={{ backgroundImage: "url('/images/main/popup/popup_bg_3_clean.jpg')" }}
                   />
                   <div
                     className="absolute inset-0 pointer-events-none select-none"
                     style={{
                       backgroundImage:
-                        'linear-gradient(90deg, rgba(45, 50, 51, 0.78) 0%, rgba(45, 50, 51, 0.67) 22%, rgba(45, 50, 51, 0.40) 38%, rgba(45, 50, 51, 0.16) 52%, rgba(45, 50, 51, 0) 64%)',
+                        'linear-gradient(90deg, rgba(18, 26, 35, 0.90) 0%, rgba(18, 26, 35, 0.84) 36%, rgba(18, 26, 35, 0.62) 50%, rgba(18, 26, 35, 0.18) 62%, rgba(18, 26, 35, 0) 72%)',
                     }}
                   />
-                  <div className="absolute top-1/2 -left-12 w-48 h-48 rounded-full bg-[#A4B7CC]/20 blur-xl pointer-events-none select-none" />
+                  <div className="absolute top-1/2 -left-12 w-48 h-48 rounded-full bg-[#A4B7CC]/15 blur-xl pointer-events-none select-none" />
                   <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-[#FAFAFA]/5 blur-lg pointer-events-none select-none" />
 
                   <img
@@ -502,39 +380,68 @@ export default function MainPopup() {
                     className="absolute right-[47px] bottom-[28px] w-[106px] h-auto z-10 pointer-events-none select-none drop-shadow-[0_8px_18px_rgba(0,0,0,0.35)]"
                   />
 
-                  <div className="max-w-[52%] flex-1 flex flex-col justify-center z-10 [text-shadow:0_1px_2px_rgba(0,0,0,0.26)]">
-                    <div className="inline-block bg-[#A4B7CC] text-[#08325C] rounded-full px-4 py-1 text-xs font-extrabold w-fit mb-3">
-                      방문 없는 간편 처방
+                  <div className="w-full max-w-[405px] xl:max-w-[445px] flex-1 flex flex-col justify-center z-10 break-keep [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]">
+                    {/* 1. 제목 및 부제 */}
+                    <div className="mb-4">
+                      <h3 className="text-[21px] xl:text-[23px] font-extrabold leading-[1.3] tracking-[-0.03em] text-white">
+                        비대면 진료 기준이
+                        <br />
+                        <span className="text-[#93C5FD]">2026년 12월 24일</span>부터 변경됩니다.
+                      </h3>
+                      <p className="mt-1.5 text-[13px] xl:text-[13.5px] font-semibold text-[#C5D8EC]">
+                        (비대면 진료 일부 제한)
+                      </p>
                     </div>
 
-                    <h3 className="text-2xl xl:text-[28px] font-extrabold leading-tight mb-4 text-white">
-                      비대면 다이어트한약<br />
-                      안심 1:1 맞춤 조제
-                    </h3>
+                    {/* 2. 도입 문구 + 4개 안내 항목 (한 묶음, 중간 구분선 없음) */}
+                    <div className="mb-4">
+                      <p className="text-[13.5px] xl:text-[14px] font-semibold text-[#D6E4F3] mb-2">
+                        개정 의료법 시행에 따라
+                      </p>
+                      <ul className="space-y-2 text-[13px] xl:text-[13.5px] leading-[1.45] text-slate-100">
+                        <li className="flex items-start gap-2">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            <strong className="font-bold text-white">비대면 진료가 없어지는 것은 아닙니다.</strong>
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            다이어트 한약 외에 <strong className="font-bold text-white">치료약, 체질 개선 한약</strong>은 비대면 진료 <strong className="font-bold text-[#93C5FD]">가능</strong>합니다.
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            <strong className="font-bold text-white">부산 지역</strong>은 비대면 진료가 <strong className="font-bold text-[#93C5FD]">가능</strong>합니다.{' '}
+                            <span className="text-slate-300">(1회 한정 한 달분 처방 가능)</span>
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            <strong className="font-bold text-white">부산 외 지역</strong>은 비대면 진료 <strong className="font-bold text-[#F2C97D]">불가</strong>.{' '}
+                            <span className="text-slate-300">(12월 24일까지 선결제한 것은 가능)</span>
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
 
-                    <ul className="space-y-2 mb-6">
-                      <li className="flex items-start gap-2 text-sm text-slate-200">
-                        <span className="text-[#A4B7CC] mt-0.5">✔</span>
-                        <span><strong>전화 비대면 진료</strong> 및 상세 한의학적 진단 설문 진행</span>
-                      </li>
-                      <li className="flex items-start gap-2 text-sm text-slate-200">
-                        <span className="text-[#A4B7CC] mt-0.5">✔</span>
-                        <span>환자 개인별 <strong>체질/식습관 맞춤</strong> 1:1 한약 조제</span>
-                      </li>
-                      <li className="flex items-start gap-2 text-sm text-slate-200">
-                        <span className="text-[#A4B7CC] mt-0.5">✔</span>
-                        <span>원격 한약 배송 규격에 따른 <strong>꼼꼼한 안심 직송</strong> 서비스</span>
-                      </li>
-                    </ul>
-
-                    <p className="max-w-[590px] text-sm leading-relaxed text-[#A4B7CC] font-semibold mb-3">
-                      #비대면진료 #KNN메디컬24시닥터스 #해독다이어트 #진한의원
+                    {/* 3. 문의 안내 */}
+                    <p className="text-[12.5px] xl:text-[13px] leading-[1.5] text-white/90 mb-4">
+                      자세한 문의는{' '}
+                      <a href="tel:0517140040" className="font-bold text-white hover:underline underline-offset-2 whitespace-nowrap">
+                        051.714.0040
+                      </a>{' '}
+                      혹은{' '}
+                      <a href="tel:01076860041" className="font-bold text-white hover:underline underline-offset-2 whitespace-nowrap">
+                        010.7686.0041
+                      </a>
+                      로 연락 주시면 상세하게 설명드리겠습니다.
                     </p>
 
-                    <p className="text-sm leading-relaxed text-white/95 font-semibold mb-4">
-                      문의) <a href="tel:0517140040">051.714.0040</a><span className="mx-2 text-white/50">|</span><a href="tel:01076860041">010.7686.0041</a>
-                    </p>
-
+                    {/* 4. 기존 설문지 작성 버튼 100% 유지 */}
                     <div>
                       <Link
                         href="/reservation" onClick={handleClose}
@@ -546,64 +453,93 @@ export default function MainPopup() {
                   </div>
                 </div>
 
-                {/* [모바일 전용] 상단 원장님 인물·스마트폰 목업 노출 -> 하단 자연스러운 그라데이션 위 안내문구+버튼 */}
-                <div className="flex lg:hidden shrink-0 flex-1 w-full h-full min-h-[460px] lg:min-h-[548px] flex-col justify-end relative overflow-hidden select-text bg-[#23282A] text-white">
-                  {/* 상단 진료실 원장님 인물 사진 (얼굴이 상단 오픈 영역에 선명하게 보이도록 배치) */}
+                {/* [모바일 전용] 좌(스마트폰)·중(원장님)·우(모니터) 3요소 비겹침 노출 + 하향 그라데이션 위 4단 공지+버튼 */}
+                <div className="flex lg:hidden shrink-0 flex-1 w-full min-h-full flex-col relative overflow-x-hidden select-text bg-[#1D242B] text-white">
+                  {/* 상단 진료실 원장님·모니터 전체 폭(100%) 노출 */}
                   <div
-                    className="absolute inset-x-0 top-0 h-[255px] bg-cover bg-[position:56%_22%] pointer-events-none select-none"
+                    className="absolute inset-x-0 top-0 h-[182px] min-[360px]:h-[218px] bg-[length:100%_auto] bg-no-repeat bg-[position:center_-10px] min-[360px]:bg-[position:center_-14px] pointer-events-none select-none"
                     style={{ backgroundImage: "url('/images/main/popup/popup_bg_3_clean.jpg')" }}
                   />
-                  {/* 칸 나눔 선 없이 상단 사진(255px) 끝단 이전에 #23282A로 100% 자연스럽게 수렴하는 그라데이션 */}
+                  {/* 원장님 얼굴·어깨·모니터를 56%까지 원본 밝기로 보존하고 하단 텍스트 직전에서만 #1D242B로 수렴 */}
                   <div
-                    className="absolute inset-x-0 top-0 h-[256px] pointer-events-none select-none"
+                    className="absolute inset-x-0 top-0 h-[183px] min-[360px]:h-[219px] pointer-events-none select-none"
                     style={{
                       backgroundImage:
-                        'linear-gradient(180deg, rgba(35, 40, 42, 0) 0%, rgba(35, 40, 42, 0.08) 48%, rgba(35, 40, 42, 0.78) 76%, #23282A 98%, #23282A 100%)',
+                        'linear-gradient(180deg, rgba(29, 36, 43, 0) 0%, rgba(29, 36, 43, 0) 56%, rgba(29, 36, 43, 0.35) 68%, rgba(29, 36, 43, 0.88) 83%, #1D242B 95%, #1D242B 100%)',
                     }}
                   />
 
-                  {/* 우측 상단 스마트폰 목업 그래픽 (원장님 얼굴 및 하단 텍스트와 겹치지 않는 안전 영역) */}
+                  {/* 좌측 상단 스마트폰 목업 그래픽 (우측 모니터·중앙 원장님과 0% 겹침) */}
                   <img
                     src="/images/main/popup/popup_3_phone.png"
                     alt=""
                     aria-hidden="true"
-                    className="absolute right-3.5 top-3 w-[62px] min-[360px]:w-[66px] h-auto z-10 pointer-events-none select-none drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]"
+                    className="absolute left-3 top-3 w-[48px] min-[360px]:w-[56px] h-auto z-10 pointer-events-none select-none drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]"
                   />
 
-                  {/* 하단: 기존 안내 문구 및 버튼 전체 (100% 보존, 원장님 얼굴 겹침 0%) */}
-                  <div className="relative z-10 px-4 pb-4 pt-2 [text-shadow:0_1px_2px_rgba(0,0,0,0.3)]">
-                    <div className="inline-block bg-[#A4B7CC] text-[#08325C] rounded-full px-3.5 py-0.5 text-[10px] font-extrabold w-fit mb-2">
-                      방문 없는 간편 처방
+                  {/* 하단: 4단 타이포그래피 공지 및 기존 버튼 */}
+                  <div className="relative z-10 mt-auto px-3.5 pb-3.5 pt-[108px] min-[360px]:pt-[122px] break-keep [text-shadow:0_1px_2px_rgba(0,0,0,0.35)]">
+                    {/* 1. 제목 및 부제 */}
+                    <div className="mb-2">
+                      <h3 className="text-[16.5px] min-[360px]:text-[17.5px] font-extrabold leading-[1.26] tracking-[-0.03em] text-white">
+                        비대면 진료 기준이
+                        <br />
+                        <span className="text-[#93C5FD]">2026년 12월 24일</span>부터 변경됩니다.
+                      </h3>
+                      <p className="mt-0.5 text-[11px] min-[360px]:text-[11.5px] font-semibold text-[#C5D8EC]">
+                        (비대면 진료 일부 제한)
+                      </p>
                     </div>
 
-                    <h3 className="text-[19px] min-[360px]:text-[20px] font-extrabold leading-[1.2] mb-2.5 text-white">
-                      비대면 다이어트한약<br />
-                      안심 1:1 맞춤 조제
-                    </h3>
+                    {/* 2. 도입 문구 + 4개 안내 항목 (한 묶음) */}
+                    <div className="mb-2.5">
+                      <p className="text-[11px] min-[360px]:text-[11.5px] font-semibold text-[#D6E4F3] mb-1">
+                        개정 의료법 시행에 따라
+                      </p>
+                      <ul className="space-y-1 text-[11px] min-[360px]:text-[11.5px] leading-[1.36] text-slate-100">
+                        <li className="flex items-start gap-1.5">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            <strong className="font-bold text-white">비대면 진료가 없어지는 것은 아닙니다.</strong>
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-1.5">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            다이어트 한약 외에 <strong className="font-bold text-white">치료약, 체질 개선 한약</strong>은 비대면 진료 <strong className="font-bold text-[#93C5FD]">가능</strong>합니다.
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-1.5">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            <strong className="font-bold text-white">부산 지역</strong>은 비대면 진료가 <strong className="font-bold text-[#93C5FD]">가능</strong>합니다.{' '}
+                            <span className="text-slate-300">(1회 한정 한 달분 처방 가능)</span>
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-1.5">
+                          <span className="text-[#A4B7CC] shrink-0 mt-0.5">✔</span>
+                          <span>
+                            <strong className="font-bold text-white">부산 외 지역</strong>은 비대면 진료 <strong className="font-bold text-[#F2C97D]">불가</strong>.{' '}
+                            <span className="text-slate-300">(12월 24일까지 선결제한 것은 가능)</span>
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
 
-                    <ul className="space-y-1.5 mb-3">
-                      <li className="flex items-start gap-1.5 text-[11px] min-[360px]:text-[11.5px] leading-[1.35] text-slate-100">
-                        <span className="text-[#A4B7CC] mt-0.5">✔</span>
-                        <span><strong>전화 비대면 진료</strong> 및 상세 한의학적 진단 설문 진행</span>
-                      </li>
-                      <li className="flex items-start gap-1.5 text-[11px] min-[360px]:text-[11.5px] leading-[1.35] text-slate-100">
-                        <span className="text-[#A4B7CC] mt-0.5">✔</span>
-                        <span>환자 개인별 <strong>체질/식습관 맞춤</strong> 1:1 한약 조제</span>
-                      </li>
-                      <li className="flex items-start gap-1.5 text-[11px] min-[360px]:text-[11.5px] leading-[1.35] text-slate-100">
-                        <span className="text-[#A4B7CC] mt-0.5">✔</span>
-                        <span>원격 한약 배송 규격에 따른 <strong>꼼꼼한 안심 직송</strong> 서비스</span>
-                      </li>
-                    </ul>
-
-                    <p className="text-[11px] min-[360px]:text-[11.5px] leading-snug text-[#B8CCE0] font-semibold mb-2">
-                      #비대면진료 #KNN메디컬24시닥터스 #해독다이어트 #진한의원
+                    {/* 3. 문의 안내 */}
+                    <p className="text-[10.5px] min-[360px]:text-[11px] leading-[1.4] text-white/90 mb-2.5">
+                      자세한 문의는{' '}
+                      <a href="tel:0517140040" className="font-bold text-white underline-offset-2 whitespace-nowrap">
+                        051.714.0040
+                      </a>{' '}
+                      혹은{' '}
+                      <a href="tel:01076860041" className="font-bold text-white underline-offset-2 whitespace-nowrap">
+                        010.7686.0041
+                      </a>
+                      로 연락 주시면 상세하게 설명드리겠습니다.
                     </p>
 
-                    <p className="text-[11.5px] min-[360px]:text-xs leading-snug text-white/95 font-semibold mb-3">
-                      문의) <a href="tel:0517140040">051.714.0040</a><span className="mx-2 text-white/50">|</span><a href="tel:01076860041">010.7686.0041</a>
-                    </p>
-
+                    {/* 4. 기존 설문지 작성 버튼 100% 유지 */}
                     <div>
                       <Link
                         href="/reservation" onClick={handleClose}

@@ -337,10 +337,10 @@ export function RemoteDietIntakeForm() {
   return (
     <section className="overflow-hidden rounded-2xl border border-[#CDD9E6] bg-white shadow-[0_16px_40px_rgba(8,53,96,0.08)]">
       <div className="border-b border-[#D7E1EB] bg-[#F8FAFC] px-6 py-8 sm:px-10 sm:py-10">
-        <p className="text-lg font-bold text-[#083560]">안녕하세요. 해운대 진한의원입니다.</p>
+        <p className="break-keep text-lg font-bold text-[#083560]">안녕하세요 ~ 해운대 진한의원입니다.</p>
         <div className="mt-5 space-y-4 break-keep text-base sm:text-[15px] leading-7 text-slate-700 sm:text-base sm:leading-8">
           <p>
-            김효진 원장님이 직접 조제하고 원장님도, 가족도 복용하는 간수치, 신장수치 걱정 없는 안심 다이어트 한약입니다.
+            김효진 원장님이 직접 조제하고 원장님도 가족도 복용하는 안심 한약입니다.
             <br />
             비대면 다이어트도 진한의원이 잘 합니다.
           </p>
