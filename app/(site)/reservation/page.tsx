@@ -24,11 +24,15 @@ export default function ReservationPage() {
         <div className="mx-auto max-w-[960px]">
           <div className="mb-12 text-center sm:mb-16">
             <p className="mb-3 text-sm font-bold tracking-[0.16em] text-[#123961]">REMOTE DIET INTAKE</p>
-            <h1 className="text-3xl font-bold tracking-[-0.045em] text-[#083560] sm:text-4xl">
-              다이어트 한약 비대면 간편 접수
+            <h1 className="break-keep text-[26px] font-bold leading-[1.32] tracking-[-0.045em] text-[#083560] sm:text-4xl sm:leading-[1.2]">
+              진한의원 한약 처방{' '}
+              <br className="sm:hidden" />
+              비대면 간편 접수
             </h1>
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-600 sm:text-base">
-              내원 없이도 간편하게 접수하고, 진한의원의 꼼꼼한 상담을 받아보세요.
+            <p className="mt-3.5 break-keep text-[13px] font-medium leading-relaxed tracking-[-0.02em] text-slate-600 min-[360px]:text-[14px] sm:mt-4 sm:text-base">
+              (단, 다이어트 한약은 부산 지역 환자분만{' '}
+              <br className="sm:hidden" />
+              비대면 진료 가능, 1회 한정)
             </p>
           </div>
 
