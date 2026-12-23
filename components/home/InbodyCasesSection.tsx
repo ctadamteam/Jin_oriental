@@ -7,7 +7,8 @@ import { ImageLightbox } from '../common/ImageLightbox';
 
 type InbodyCase = {
   id: number;
-  profile: string;
+  // 추후 복원 대비 주석 보존 (환자 성별·나이·신장 / 증상 / 치료법)
+  // profile: string;
   period: string;
   maintenance?: string;
   weightBefore: string;
@@ -18,8 +19,8 @@ type InbodyCase = {
   visceralLoss: string;
   visceralLabel: string;
   visceralDescription?: string;
-  concerns: string[];
-  treatment: string;
+  // concerns: string[];
+  // treatment: string;
   imageUrl: string;
   imagePositionY: number;
   markerBeforeX: number;
@@ -31,7 +32,7 @@ type InbodyCase = {
 const INBODY_CASES: InbodyCase[] = [
   {
     id: 1,
-    profile: '여성 · 19세 · 166.7cm',
+    // profile: '여성 · 19세 · 166.7cm',
     period: '6개월 감량',
     maintenance: '2개월 유지 중',
     weightBefore: '122.9',
@@ -42,8 +43,8 @@ const INBODY_CASES: InbodyCase[] = [
     visceralLoss: '6',
     visceralLabel: '복부비만',
     visceralDescription: '내장지방레벨',
-    concerns: ['소아비만', '초고도비만', '무월경', '다낭성난소증후군', '우울감'],
-    treatment: '해독프로그램 + 슬림삼총사 + 자궁미인',
+    // concerns: ['소아비만', '초고도비만', '무월경', '다낭성난소증후군', '우울감'],
+    // treatment: '해독프로그램 + 슬림삼총사 + 자궁미인',
     imageUrl: '/images/home/inbody/display/case-01-before-after.png',
     imagePositionY: 70,
     markerBeforeX: 46.8,
@@ -51,7 +52,7 @@ const INBODY_CASES: InbodyCase[] = [
   },
   {
     id: 2,
-    profile: '남성 · 41세 · 176.5cm',
+    // profile: '남성 · 41세 · 176.5cm',
     period: '4개월 감량',
     maintenance: '2개월 유지 중',
     weightBefore: '104',
@@ -62,8 +63,8 @@ const INBODY_CASES: InbodyCase[] = [
     visceralLoss: '8',
     visceralLabel: '복부비만',
     visceralDescription: '내장지방레벨',
-    concerns: ['고혈압', '고지혈증', '통풍', '3교대 근무', '과민성대장증후군'],
-    treatment: '해독프로그램 + 습담탕 + 청혈정',
+    // concerns: ['고혈압', '고지혈증', '통풍', '3교대 근무', '과민성대장증후군'],
+    // treatment: '해독프로그램 + 습담탕 + 청혈정',
     imageUrl: '/images/home/inbody/display/case-02-before-after.png',
     imagePositionY: 90,
     markerBeforeX: 37.3,
@@ -71,7 +72,7 @@ const INBODY_CASES: InbodyCase[] = [
   },
   {
     id: 3,
-    profile: '여성 · 48세 · 165.1cm',
+    // profile: '여성 · 48세 · 165.1cm',
     period: '3개월 감량',
     weightBefore: '73.6',
     weightAfter: '52.1',
@@ -81,8 +82,8 @@ const INBODY_CASES: InbodyCase[] = [
     visceralLoss: '7',
     visceralLabel: '복부비만',
     visceralDescription: '내장지방레벨',
-    concerns: ['갱년기증상(상열감, 두근거림, 안면홍조)', '갑상선기능저하증', '목디스크', '허리디스크 질환', '얼굴/손/발 부종이 심하다', '만성방광염', '자궁근종', '소화불량'],
-    treatment: '올인원 + 붓기제로 + 갱년기SOS',
+    // concerns: ['갱년기증상(상열감, 두근거림, 안면홍조)', '갑상선기능저하증', '목디스크', '허리디스크 질환', '얼굴/손/발 부종이 심하다', '만성방광염', '자궁근종', '소화불량'],
+    // treatment: '올인원 + 붓기제로 + 갱년기SOS',
     imageUrl: '/images/home/inbody/display/case-03-before-after.png',
     imagePositionY: 90,
     markerBeforeX: 31.9,
@@ -92,7 +93,7 @@ const INBODY_CASES: InbodyCase[] = [
   },
   {
     id: 4,
-    profile: '여성 · 53세 · 158.2cm',
+    // profile: '여성 · 53세 · 158.2cm',
     period: '6개월 감량',
     maintenance: '6개월 유지 중',
     weightBefore: '92.2',
@@ -103,8 +104,8 @@ const INBODY_CASES: InbodyCase[] = [
     visceralLoss: '10',
     visceralLabel: '복부비만',
     visceralDescription: '내장지방레벨',
-    concerns: ['양약/한약 다이어트 시도 경험 다수', '불면증', '대상포진', '변비', '갱년기증상(가슴 답답하고 얼굴, 상체로 땀나는 증상)', '발시림', '다리저림'],
-    treatment: '해독프로그램 + 지방올킬캡슐 + 꿀잠정',
+    // concerns: ['양약/한약 다이어트 시도 경험 다수', '불면증', '대상포진', '변비', '갱년기증상(가슴 답답하고 얼굴, 상체로 땀나는 증상)', '발시림', '다리저림'],
+    // treatment: '해독프로그램 + 지방올킬캡슐 + 꿀잠정',
     imageUrl: '/images/home/inbody/display/case-04-before-after.png',
     imagePositionY: 95,
     markerBeforeX: 41.5,
@@ -112,7 +113,7 @@ const INBODY_CASES: InbodyCase[] = [
   },
   {
     id: 5,
-    profile: '여성 · 13세 · 173.8cm',
+    // profile: '여성 · 13세 · 173.8cm',
     period: '6개월 감량',
     maintenance: '5개월 유지 중',
     weightBefore: '102',
@@ -123,8 +124,8 @@ const INBODY_CASES: InbodyCase[] = [
     visceralLoss: '7',
     visceralLabel: '복부비만',
     visceralDescription: '내장지방레벨',
-    concerns: ['소아비만', '고도비만', '생리통', '생리불순', '빈혈', '여드름', '과민성대장증후군'],
-    treatment: '슬림환 + 자궁미인 + 보기활력정',
+    // concerns: ['소아비만', '고도비만', '생리통', '생리불순', '빈혈', '여드름', '과민성대장증후군'],
+    // treatment: '슬림환 + 자궁미인 + 보기활력정',
     imageUrl: '/images/home/inbody/display/case-05-before-after.png',
     imagePositionY: 100,
     markerBeforeX: 37.4,
@@ -134,7 +135,7 @@ const INBODY_CASES: InbodyCase[] = [
   },
   {
     id: 6,
-    profile: '남성 · 36세 · 178.8cm',
+    // profile: '남성 · 36세 · 178.8cm',
     period: '3개월 감량',
     maintenance: '4개월 유지 중',
     weightBefore: '100.4',
@@ -145,8 +146,8 @@ const INBODY_CASES: InbodyCase[] = [
     visceralLoss: '9',
     visceralLabel: '복부비만',
     visceralDescription: '내장지방레벨',
-    concerns: ['지방간', '고혈압', '역류성식도염', '만성피로', '변비', '두통'],
-    treatment: '해독프로그램 + 슬림삼총사 + 공진단 + 배사라정',
+    // concerns: ['지방간', '고혈압', '역류성식도염', '만성피로', '변비', '두통'],
+    // treatment: '해독프로그램 + 슬림삼총사 + 공진단 + 배사라정',
     imageUrl: '/images/home/inbody/display/case-06-before-after.png',
     imagePositionY: 100,
     markerBeforeX: 33.3,
@@ -195,11 +196,13 @@ function InbodyCaseCard({ item }: { item: InbodyCase }) {
   const caseLabel = getCaseLabel(item.id);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(8,53,96,0.07)]">
+    <article className="flex h-full w-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(8,53,96,0.07)]">
       <div className="px-4 pt-5 sm:px-6 sm:pt-6 xl:px-7 xl:pt-7">
         <p className="text-base font-extrabold tracking-[0.12em] text-[#123960]">{caseLabel}</p>
+        {/* 추후 복원 대비 주석 보존: 성별·나이·신장
         <p className="mt-1.5 break-keep text-sm font-semibold leading-6 text-slate-700">{item.profile}</p>
-        <p className="mt-1 break-keep text-[17px] font-semibold leading-6 text-[#083560] sm:text-lg sm:leading-7">
+        */}
+        <p className="mt-2 break-keep text-[17px] font-semibold leading-6 text-[#083560] sm:text-lg sm:leading-7">
           <span>{formatLossDurationAndWeight(item)}</span>
           {item.maintenance && (
             <span className="whitespace-nowrap"> / {formatMaintenance(item.maintenance)}</span>
@@ -240,7 +243,7 @@ function InbodyCaseCard({ item }: { item: InbodyCase }) {
         <figcaption className="border-t border-[#D7E1EB] px-3 py-2 text-center text-xs font-semibold text-[#083560]">이미지를 누르면 인바디 결과를 확대할 수 있습니다.</figcaption>
       </figure>
 
-      <div className="mx-4 mt-4 grid grid-cols-2 gap-3 sm:mx-6 xl:mx-7 xl:gap-3.5">
+      <div className="mx-4 mt-auto grid grid-cols-2 gap-3 pb-5 pt-4 sm:mx-6 sm:pb-6 xl:mx-7 xl:gap-3.5 xl:pb-7">
         <div className="min-w-0 rounded-xl bg-[#F4F7FB] px-3 py-3.5 xl:px-4">
           <div className="min-h-10 xl:min-h-5">
             <span className="text-sm font-bold text-slate-700">{item.fatLabel}</span>
@@ -263,6 +266,7 @@ function InbodyCaseCard({ item }: { item: InbodyCase }) {
         </div>
       </div>
 
+      {/* 추후 복원 대비 주석 보존: 내원 당시 증상 및 치료방법
       <div className="flex flex-1 flex-col px-4 pb-5 pt-5 sm:px-6 sm:pb-6 xl:px-7 xl:pb-7">
         <p className="text-sm font-semibold text-[#123960]">내원 당시 증상</p>
         <p className="mt-1.5 break-keep text-sm font-medium leading-6 text-slate-700 [overflow-wrap:anywhere]">
@@ -280,6 +284,7 @@ function InbodyCaseCard({ item }: { item: InbodyCase }) {
           </div>
         </div>
       </div>
+      */}
     </article>
   );
 }
@@ -348,8 +353,8 @@ export function InbodyCasesSection() {
           <p className="mt-1 text-center text-xs font-medium text-slate-500">{mobileIndex + 1} / {INBODY_CASES.length}</p>
         </div>
 
-        <p className="mx-auto mt-7 max-w-[1320px] text-center text-xs leading-5 text-slate-500">
-          본 사례는 개인별 상태와 관리 조건에 따라 결과가 다를 수 있습니다.
+        <p className="mx-auto mt-5 max-w-[1320px] break-keep text-center text-[13px] font-medium leading-6 text-slate-600 md:mt-8 md:text-sm">
+          개인마다 치료 효과 및 결과는 다를 수 있습니다.
         </p>
       </div>
     </section>
