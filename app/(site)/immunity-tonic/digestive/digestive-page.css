@@ -1,0 +1,1975 @@
+/*
+ * 면역·보약클리닉 — 소화기질환(담적병) 상세페이지 전용 스타일
+ * Figma 원본: 847:402 / 847:403 (주요 콘텐츠 1440px → 홈페이지 적용 1000px)
+ * 원칙: CSS zoom / transform: scale() 미사용 — 모든 PC 치수를 --dg-u(1000px / 1440 = 69.4444%)로 직접 계산
+ */
+
+.dg-page {
+  --dg-u: calc(1000px / 1440);
+  --dg-navy: #083560;
+  --dg-soft-blue: #bbcfe7;
+  --dg-pale-blue: #c3d6ed;
+  --dg-circle-blue: #e1eaf4;
+  --dg-hero-bg: #bcd0e8;
+  --dg-section-bg: #f8f8f8;
+  --dg-bar-bg: #f4f4f4;
+  --dg-highlight: #fff2b1;
+  --dg-charcoal: #161616;
+  --dg-muted: #626262;
+  --dg-subgray: #939393;
+  width: 100%;
+  background-color: #ffffff;
+  color: var(--dg-charcoal);
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dg-page *,
+.dg-page *::before,
+.dg-page *::after {
+  box-sizing: border-box;
+}
+
+.dg-page__content {
+  width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+.dg-pc-br {
+  display: inline;
+}
+
+.dg-mob-space {
+  display: none;
+}
+
+/* =========================================================
+   상단 페이지 헤더 (847:557, 847:556)
+   ========================================================= */
+.dg-top-header {
+  position: relative;
+  width: 100%;
+  height: calc(84 * var(--dg-u));
+  padding-top: calc(22 * var(--dg-u));
+}
+
+.dg-top-header__title {
+  margin: 0;
+  font-family: "Nanum Myeongjo", "Noto Serif KR", serif;
+  font-weight: 400;
+  font-size: calc(40 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-2 * var(--dg-u));
+  color: #000000;
+  text-align: left;
+}
+
+.dg-top-header__divider {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 1px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* =========================================================
+   공통 타이포그래피 & 배지 & 박스
+   ========================================================= */
+.dg-sec-title {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(70 * var(--dg-u));
+  line-height: calc(83.5 * var(--dg-u));
+  letter-spacing: calc(-3.5 * var(--dg-u));
+  color: #000000;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.dg-sec-title strong {
+  font-weight: 700;
+}
+
+.dg-body {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: var(--dg-charcoal);
+  word-break: keep-all;
+}
+
+.dg-body--center {
+  text-align: center;
+}
+
+.dg-highlight {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 54%,
+    var(--dg-highlight) 54%,
+    var(--dg-highlight) 96%,
+    transparent 96%
+  );
+  color: inherit;
+  padding: 0;
+}
+
+.dg-highlight--bold {
+  font-weight: 700;
+}
+
+/* =========================================================
+   SECTION 01 — 담적병 히어로 (847:404)
+   ========================================================= */
+.dg-hero {
+  display: flex;
+  width: 100%;
+  min-height: calc(588 * var(--dg-u));
+  margin-top: calc(12 * var(--dg-u));
+  background-color: var(--dg-hero-bg);
+  overflow: hidden;
+}
+
+.dg-hero__visual {
+  width: calc(852 * var(--dg-u));
+  height: calc(588 * var(--dg-u));
+  flex-shrink: 0;
+  position: relative;
+}
+
+.dg-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dg-hero__panel {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--dg-navy);
+  padding: calc(45 * var(--dg-u)) calc(52 * var(--dg-u)) calc(35 * var(--dg-u)) calc(94 * var(--dg-u));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.dg-hero__kicker {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(40 * var(--dg-u));
+  line-height: calc(47.7 * var(--dg-u));
+  letter-spacing: calc(-2 * var(--dg-u));
+  color: var(--dg-pale-blue);
+  white-space: nowrap;
+}
+
+.dg-hero__title {
+  margin: calc(2 * var(--dg-u)) 0 0;
+  font-weight: 800;
+  font-size: calc(60 * var(--dg-u));
+  line-height: calc(70 * var(--dg-u));
+  letter-spacing: calc(-3 * var(--dg-u));
+  color: #ffffff;
+  word-break: keep-all;
+}
+
+.dg-hero__title-accent {
+  color: var(--dg-soft-blue);
+}
+
+.dg-hero__desc {
+  margin: calc(20 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(25 * var(--dg-u));
+  line-height: calc(38 * var(--dg-u));
+  letter-spacing: calc(-1.25 * var(--dg-u));
+  color: var(--dg-pale-blue);
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 02 — 담적은 왜 발생할까요? (848:561)
+   ========================================================= */
+.dg-sec02 {
+  width: 100%;
+  margin-top: calc(136 * var(--dg-u));
+  text-align: center;
+}
+
+.dg-sec02__para1 {
+  margin-top: calc(49 * var(--dg-u));
+}
+
+.dg-sec02__para2 {
+  margin-top: calc(23 * var(--dg-u));
+}
+
+/* =========================================================
+   SECTION 03 — 복부진찰법이 중요한 이유? (849:629)
+   ========================================================= */
+.dg-sec03 {
+  width: 100%;
+  margin-top: calc(136 * var(--dg-u));
+}
+
+.dg-sec03__top {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(39 * var(--dg-u));
+  margin-top: calc(49 * var(--dg-u));
+}
+
+.dg-sec03__photo-wrap {
+  width: calc(625 * var(--dg-u));
+  height: calc(757 * var(--dg-u));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.dg-sec03__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dg-sec03__copy {
+  flex: 1;
+  min-width: 0;
+  padding-top: calc(12 * var(--dg-u));
+}
+
+.dg-sec03__para2 {
+  margin-top: calc(38 * var(--dg-u));
+}
+
+.dg-sec03__meaning {
+  margin-top: calc(66 * var(--dg-u));
+}
+
+.dg-sec03__meaning-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(40 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-2 * var(--dg-u));
+  color: var(--dg-charcoal);
+}
+
+.dg-sec03__list {
+  list-style: none;
+  margin: calc(35 * var(--dg-u)) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(22 * var(--dg-u));
+}
+
+.dg-sec03__item {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(11 * var(--dg-u));
+}
+
+.dg-sec03__badge {
+  width: calc(47 * var(--dg-u));
+  height: calc(47 * var(--dg-u));
+  border-radius: 50%;
+  background-color: var(--dg-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: calc(25 * var(--dg-u));
+  line-height: 1;
+  letter-spacing: calc(-1.25 * var(--dg-u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: calc(1.5 * var(--dg-u));
+}
+
+.dg-sec03__item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dg-sec03__item-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: var(--dg-charcoal);
+  word-break: keep-all;
+}
+
+.dg-sec03__item-desc {
+  margin: calc(9 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(30 * var(--dg-u));
+  line-height: calc(40 * var(--dg-u));
+  letter-spacing: calc(-1.5 * var(--dg-u));
+  color: var(--dg-muted);
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 04 — 장기별 불편 증상에 따른 복부 진찰법 (862:2)
+   ========================================================= */
+.dg-sec04 {
+  width: 100%;
+  margin-top: calc(144 * var(--dg-u));
+}
+
+.dg-sec04__grid {
+  margin-top: calc(69 * var(--dg-u));
+  display: grid;
+  grid-template-columns: calc(707 * var(--dg-u)) calc(699 * var(--dg-u));
+  column-gap: calc(28 * var(--dg-u));
+  row-gap: calc(42 * var(--dg-u));
+  justify-content: center;
+}
+
+.dg-sec04__cell {
+  display: flex;
+  align-items: center;
+}
+
+.dg-sec04__cell--left {
+  justify-content: flex-end;
+  gap: calc(35 * var(--dg-u));
+}
+
+.dg-sec04__cell--right {
+  justify-content: flex-start;
+  gap: calc(34 * var(--dg-u));
+}
+
+.dg-sec04__desc {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.dg-sec04__cell--left .dg-sec04__desc {
+  align-items: flex-end;
+  text-align: right;
+  width: calc(223 * var(--dg-u));
+}
+
+.dg-sec04__cell--right .dg-sec04__desc {
+  align-items: flex-start;
+  text-align: left;
+  width: calc(216 * var(--dg-u));
+}
+
+.dg-sec04__symptoms {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: var(--dg-charcoal);
+}
+
+.dg-sec04__symptom-line {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.dg-sec04__sub {
+  margin: calc(8 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: var(--dg-charcoal);
+  white-space: nowrap;
+}
+
+.dg-sec04__card {
+  width: calc(449 * var(--dg-u));
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.dg-sec04__img-box {
+  position: relative;
+  width: 100%;
+  height: calc(283 * var(--dg-u));
+  overflow: hidden;
+  background-color: #d9d9d9;
+}
+
+.dg-sec04__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dg-sec04__organ {
+  position: absolute;
+  font-weight: 700;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.dg-sec04__area {
+  height: calc(70 * var(--dg-u));
+  background-color: var(--dg-bar-bg);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  text-align: center;
+}
+
+.dg-sec04__summary {
+  margin-top: calc(46 * var(--dg-u));
+}
+
+/* =========================================================
+   SECTION 05~08 — TYPE 01~04 공통 프레임 (#F8F8F8 + 흰색 카드)
+   ========================================================= */
+.dg-type-sec {
+  width: 100%;
+  background-color: var(--dg-section-bg);
+  padding: calc(132 * var(--dg-u)) calc(87 * var(--dg-u)) calc(152 * var(--dg-u));
+}
+
+.dg-type-sec--first {
+  margin-top: calc(154 * var(--dg-u));
+}
+
+.dg-type-sec--next {
+  margin-top: calc(20 * var(--dg-u));
+}
+
+.dg-type-sec__label {
+  margin: 0;
+  font-weight: 500;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(41.8 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: var(--dg-navy);
+  text-align: center;
+}
+
+.dg-type-sec__title {
+  margin: calc(16 * var(--dg-u)) 0 0;
+  font-weight: 700;
+  font-size: calc(70 * var(--dg-u));
+  line-height: calc(83.5 * var(--dg-u));
+  letter-spacing: calc(-3.5 * var(--dg-u));
+  color: #000000;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.dg-type-sec__subtitle {
+  margin: calc(2 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(38 * var(--dg-u));
+  line-height: calc(45.3 * var(--dg-u));
+  letter-spacing: calc(-1.9 * var(--dg-u));
+  color: var(--dg-subgray);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.dg-type-card {
+  margin-top: calc(56 * var(--dg-u));
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: calc(10 * var(--dg-u));
+  box-shadow: calc(4 * var(--dg-u)) calc(4 * var(--dg-u)) calc(10 * var(--dg-u)) rgba(0, 0, 0, 0.08);
+  padding: calc(70 * var(--dg-u)) calc(65 * var(--dg-u)) calc(74 * var(--dg-u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-type-card--with-sub {
+  margin-top: calc(61 * var(--dg-u));
+}
+
+.dg-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-block + .dg-block {
+  margin-top: calc(108 * var(--dg-u));
+}
+
+.dg-pill-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(62 * var(--dg-u));
+  padding: calc(6 * var(--dg-u)) calc(34 * var(--dg-u));
+  border-radius: calc(31 * var(--dg-u));
+  background-color: var(--dg-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  text-align: center;
+  margin: 0;
+}
+
+.dg-block__lead {
+  margin-top: calc(32 * var(--dg-u));
+}
+
+.dg-block__lead + .dg-block__lead {
+  margin-top: calc(36 * var(--dg-u));
+}
+
+/* 공통 테두리 박스 */
+.dg-outline-box {
+  width: 100%;
+  margin-top: calc(40 * var(--dg-u));
+  border: calc(2 * var(--dg-u)) solid var(--dg-navy);
+  border-radius: calc(10 * var(--dg-u));
+  padding: calc(37 * var(--dg-u)) calc(44 * var(--dg-u)) calc(40 * var(--dg-u));
+}
+
+.dg-outline-box--compact {
+  padding: calc(40 * var(--dg-u)) calc(44 * var(--dg-u));
+}
+
+.dg-outline-box + .dg-outline-box {
+  margin-top: calc(42 * var(--dg-u));
+}
+
+.dg-outline-box__title {
+  margin: 0 0 calc(28 * var(--dg-u));
+  font-weight: 600;
+  font-size: calc(45 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-2.25 * var(--dg-u));
+  color: var(--dg-charcoal);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.dg-outline-box__title-accent {
+  color: var(--dg-navy);
+}
+
+/* 공통 체크리스트 */
+.dg-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--dg-u));
+}
+
+.dg-checklist--2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(36 * var(--dg-u));
+  row-gap: calc(10 * var(--dg-u));
+}
+
+.dg-checklist--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(18 * var(--dg-u));
+}
+
+.dg-checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(13 * var(--dg-u));
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+.dg-checklist__icon {
+  width: calc(37 * var(--dg-u));
+  height: calc(37 * var(--dg-u));
+  margin-top: calc(6.5 * var(--dg-u));
+  flex-shrink: 0;
+  display: block;
+}
+
+/* 공통 한약 처방 2열 카드 그리드 */
+.dg-rx-grid {
+  width: 100%;
+  margin-top: calc(44 * var(--dg-u));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(18 * var(--dg-u));
+  row-gap: calc(31 * var(--dg-u));
+}
+
+.dg-rx-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-rx-card__frame {
+  width: 100%;
+  aspect-ratio: 560 / 394;
+  border-radius: calc(14 * var(--dg-u));
+  overflow: hidden;
+  background-color: #f3f5fb;
+}
+
+.dg-rx-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dg-rx-card__name {
+  margin-top: calc(20 * var(--dg-u));
+  font-weight: 600;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  text-align: center;
+}
+
+/* =========================================================
+   SECTION 05 — TYPE 01 위 해부 비교 인포그래픽 (862:121, 862:122)
+   ========================================================= */
+.dg-reflux-compare {
+  width: 100%;
+  margin-top: calc(32 * var(--dg-u));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(24 * var(--dg-u));
+  align-items: start;
+}
+
+.dg-reflux-diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 530 / 505;
+  container-type: inline-size;
+  --dg-du: calc(100cqw / 530);
+}
+
+.dg-reflux-diagram__stomach {
+  position: absolute;
+  top: 0;
+  display: block;
+  height: calc(410 * var(--dg-du));
+  width: auto;
+  pointer-events: none;
+}
+
+.dg-reflux-diagram__stomach--normal {
+  left: calc(112 * var(--dg-du));
+  width: calc(385 * var(--dg-du));
+}
+
+.dg-reflux-diagram__stomach--reflux {
+  left: calc(92 * var(--dg-du));
+  width: calc(358 * var(--dg-du));
+}
+
+.dg-reflux-diagram__endo {
+  position: absolute;
+  top: calc(240 * var(--dg-du));
+  width: calc(184 * var(--dg-du));
+  height: calc(184 * var(--dg-du));
+  display: block;
+  pointer-events: none;
+}
+
+.dg-reflux-diagram__endo--normal {
+  left: calc(349 * var(--dg-du));
+}
+
+.dg-reflux-diagram__endo--reflux {
+  left: calc(304 * var(--dg-du));
+}
+
+.dg-reflux-diagram__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dg-reflux-diagram__label {
+  position: absolute;
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(33 * var(--dg-du));
+  line-height: calc(38 * var(--dg-du));
+  letter-spacing: calc(-1.65 * var(--dg-du));
+  color: var(--dg-charcoal);
+  white-space: nowrap;
+}
+
+.dg-reflux-diagram__label--right {
+  text-align: right;
+}
+
+.dg-reflux-diagram__badge {
+  position: absolute;
+  top: calc(441 * var(--dg-du));
+  width: calc(259 * var(--dg-du));
+  height: calc(58 * var(--dg-du));
+  border-radius: calc(36 * var(--dg-du));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-du));
+  line-height: 1;
+  letter-spacing: calc(-1.75 * var(--dg-du));
+}
+
+.dg-reflux-diagram__badge--normal {
+  left: calc(160 * var(--dg-du));
+  background-color: var(--dg-soft-blue);
+  color: #000000;
+}
+
+.dg-reflux-diagram__badge--reflux {
+  left: calc(151 * var(--dg-du));
+  background-color: var(--dg-navy);
+  color: #ffffff;
+}
+
+/* =========================================================
+   SECTION 06 — TYPE 02 위내시경 3열 · 진통소염제 4열 · Check Point
+   ========================================================= */
+.dg-endo3-grid {
+  width: 100%;
+  max-width: calc(895 * var(--dg-u));
+  margin-top: calc(36 * var(--dg-u));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(41 * var(--dg-u));
+}
+
+.dg-endo3-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-endo3-item__img {
+  display: block;
+  width: calc(271 * var(--dg-u));
+  height: calc(272 * var(--dg-u));
+  object-fit: contain;
+}
+
+.dg-endo3-item__badge {
+  margin-top: calc(8 * var(--dg-u));
+  min-width: calc(204 * var(--dg-u));
+  height: calc(49 * var(--dg-u));
+  padding: 0 calc(20 * var(--dg-u));
+  border-radius: calc(27 * var(--dg-u));
+  background-color: var(--dg-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: calc(35 * var(--dg-u));
+  line-height: 1;
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dg-nsaid-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(40 * var(--dg-u));
+  margin-top: calc(44 * var(--dg-u));
+}
+
+.dg-nsaid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dg-nsaid-item__circle {
+  position: relative;
+  width: calc(212 * var(--dg-u));
+  height: calc(212 * var(--dg-u));
+  border-radius: 50%;
+  background-color: var(--dg-circle-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dg-nsaid-item__img {
+  display: block;
+  width: calc(139 * var(--dg-u));
+  height: calc(135 * var(--dg-u));
+  object-fit: contain;
+}
+
+.dg-nsaid-item__img--capsule {
+  width: calc(166 * var(--dg-u));
+  height: calc(186 * var(--dg-u));
+  transform: translateY(calc(-8 * var(--dg-u)));
+}
+
+.dg-nsaid-item__name {
+  margin: calc(14 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  text-align: center;
+}
+
+.dg-nsaid-caption {
+  margin: calc(28 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  text-align: center;
+}
+
+/* 공통 Check Point / 변비 예방 호출행 */
+.dg-callout {
+  width: 100%;
+  margin-top: calc(36 * var(--dg-u));
+  display: flex;
+  align-items: flex-start;
+  gap: calc(25 * var(--dg-u));
+}
+
+.dg-callout__badge {
+  flex-shrink: 0;
+  min-height: calc(50 * var(--dg-u));
+  padding: 0 calc(20 * var(--dg-u));
+  border-radius: calc(25 * var(--dg-u));
+  background-color: var(--dg-navy);
+  color: #ffffff;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  white-space: nowrap;
+}
+
+.dg-callout__text {
+  margin: calc(3 * var(--dg-u)) 0 0;
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 07 — TYPE 03 과민성대장증후군 일러스트 & 4유형
+   ========================================================= */
+.dg-hero-illust {
+  display: block;
+  margin-top: calc(20 * var(--dg-u));
+  max-width: 100%;
+  height: auto;
+}
+
+.dg-hero-illust--ibs {
+  width: calc(1034 * var(--dg-u));
+}
+
+.dg-hero-illust--constipation {
+  width: calc(768 * var(--dg-u));
+}
+
+.dg-ibs-types {
+  list-style: none;
+  margin: calc(24 * var(--dg-u)) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--dg-u));
+}
+
+.dg-ibs-type {
+  display: flex;
+  align-items: center;
+  gap: calc(44 * var(--dg-u));
+}
+
+.dg-ibs-type__icon-wrap {
+  position: relative;
+  width: calc(212 * var(--dg-u));
+  height: calc(231 * var(--dg-u));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dg-ibs-type__circle {
+  position: absolute;
+  left: 0;
+  top: calc(10 * var(--dg-u));
+  width: calc(212 * var(--dg-u));
+  height: calc(212 * var(--dg-u));
+  border-radius: 50%;
+  background-color: var(--dg-circle-blue);
+}
+
+.dg-ibs-type__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(172 * var(--dg-u));
+  height: calc(231 * var(--dg-u));
+  object-fit: contain;
+}
+
+.dg-ibs-type__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.dg-ibs-type__name {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+}
+
+.dg-ibs-type__desc {
+  margin: calc(12 * var(--dg-u)) 0 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+/* =========================================================
+   SECTION 08 — TYPE 04 변비 진행과정 · 비교표 · 부작용
+   ========================================================= */
+.dg-stage-bar {
+  width: calc(873 * var(--dg-u));
+  max-width: 100%;
+  min-height: calc(79 * var(--dg-u));
+  margin: 0 auto;
+  padding: calc(14 * var(--dg-u)) calc(32 * var(--dg-u));
+  background-color: var(--dg-soft-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: calc(16 * var(--dg-u));
+}
+
+.dg-stage-bar__step {
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  white-space: nowrap;
+}
+
+.dg-stage-bar__arrow {
+  width: calc(24 * var(--dg-u));
+  height: calc(16 * var(--dg-u));
+  flex-shrink: 0;
+  display: block;
+}
+
+.dg-colon-diagram {
+  position: relative;
+  width: calc(914 * var(--dg-u));
+  max-width: 100%;
+  aspect-ratio: 914 / 511;
+  margin: calc(16 * var(--dg-u)) auto 0;
+  container-type: inline-size;
+  --dg-cu: calc(100cqw / 914);
+}
+
+.dg-colon-diagram__img {
+  position: absolute;
+  left: calc(205 * var(--dg-cu));
+  top: 0;
+  width: calc(467 * var(--dg-cu));
+  height: calc(511 * var(--dg-cu));
+  display: block;
+  pointer-events: none;
+}
+
+.dg-colon-diagram__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dg-colon-diagram__label {
+  position: absolute;
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-cu));
+  line-height: calc(50 * var(--dg-cu));
+  letter-spacing: calc(-1.75 * var(--dg-cu));
+  color: #000000;
+  white-space: nowrap;
+}
+
+.dg-colon-diagram__label--right {
+  text-align: right;
+}
+
+/* 변비약 5열 × 6행 비교표 */
+.dg-table-hint {
+  display: none;
+}
+
+.dg-table-scroll {
+  width: 100%;
+  margin-top: calc(32 * var(--dg-u));
+}
+
+.dg-laxative-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: calc(2 * var(--dg-u)) calc(3 * var(--dg-u));
+  table-layout: fixed;
+}
+
+.dg-laxative-table col.dg-col-label {
+  width: 14.2%;
+}
+
+.dg-laxative-table col.dg-col-data {
+  width: 21.45%;
+}
+
+.dg-laxative-table thead th {
+  height: calc(63 * var(--dg-u));
+  background-color: var(--dg-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: calc(33 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.65 * var(--dg-u));
+  text-align: center;
+  vertical-align: middle;
+  padding: calc(6 * var(--dg-u)) calc(8 * var(--dg-u));
+}
+
+.dg-laxative-table tbody th {
+  background-color: var(--dg-soft-blue);
+  color: var(--dg-navy);
+  font-weight: 600;
+  font-size: calc(33 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.65 * var(--dg-u));
+  text-align: center;
+  vertical-align: middle;
+  padding: calc(8 * var(--dg-u));
+}
+
+.dg-laxative-table tbody td {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #000000;
+  font-weight: 400;
+  font-size: calc(30 * var(--dg-u));
+  line-height: calc(35 * var(--dg-u));
+  letter-spacing: calc(-1.5 * var(--dg-u));
+  text-align: center;
+  vertical-align: middle;
+  padding: calc(12 * var(--dg-u)) calc(8 * var(--dg-u));
+  word-break: keep-all;
+}
+
+.dg-laxative-table td.dg-td--tight {
+  letter-spacing: calc(-2.1 * var(--dg-u));
+}
+
+.dg-laxative-mobile {
+  display: none;
+}
+
+.dg-table-note {
+  margin-top: calc(38 * var(--dg-u));
+}
+
+/* 변비약 부작용 2컬럼 리스트 */
+.dg-side-effects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--dg-u));
+}
+
+.dg-side-effects__row {
+  display: grid;
+  grid-template-columns: calc(448 * var(--dg-u)) minmax(0, 1fr);
+  column-gap: calc(12 * var(--dg-u));
+  align-items: start;
+}
+
+.dg-side-effects__term {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(13 * var(--dg-u));
+  font-weight: 600;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+.dg-side-effects__desc {
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(35 * var(--dg-u));
+  line-height: calc(50 * var(--dg-u));
+  letter-spacing: calc(-1.75 * var(--dg-u));
+  color: #000000;
+  word-break: keep-all;
+}
+
+/* =========================================================
+   태블릿 & 모바일 반응형 (<= 1023px)
+   ========================================================= */
+@media (max-width: 1023px) {
+  .dg-page__content {
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .dg-pc-br {
+    display: none;
+  }
+
+  .dg-mob-space {
+    display: inline;
+  }
+
+  /* 상단 헤더 */
+  .dg-top-header {
+    height: auto;
+    padding: 18px 20px 14px;
+  }
+
+  .dg-top-header__title {
+    font-size: clamp(19px, 4.8vw, 26px);
+    line-height: 1.35;
+    letter-spacing: -0.9px;
+    word-break: keep-all;
+  }
+
+  .dg-top-header__divider {
+    left: 0;
+    width: 100%;
+  }
+
+  /* 공통 타이포그래피 */
+  .dg-sec-title {
+    font-size: clamp(24px, 6.2vw, 36px);
+    line-height: 1.3;
+    letter-spacing: -1.1px;
+  }
+
+  .dg-body {
+    font-size: clamp(15px, 3.8vw, 18px);
+    line-height: 1.65;
+    letter-spacing: -0.45px;
+  }
+
+  /* SECTION 01 히어로 */
+  .dg-hero {
+    flex-direction: column;
+    min-height: 0;
+    margin-top: 12px;
+  }
+
+  .dg-hero__visual {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 852 / 588;
+  }
+
+  .dg-hero__panel {
+    width: 100%;
+    padding: 32px 22px 36px;
+  }
+
+  .dg-hero__kicker {
+    font-size: clamp(16px, 4.2vw, 22px);
+    line-height: 1.35;
+    letter-spacing: -0.6px;
+    white-space: normal;
+  }
+
+  .dg-hero__title {
+    margin-top: 6px;
+    font-size: clamp(26px, 6.8vw, 36px);
+    line-height: 1.24;
+    letter-spacing: -1.2px;
+  }
+
+  .dg-hero__desc {
+    margin-top: 16px;
+    font-size: clamp(14.5px, 3.7vw, 17px);
+    line-height: 1.65;
+    letter-spacing: -0.45px;
+  }
+
+  /* SECTION 02 */
+  .dg-sec02 {
+    margin-top: 56px;
+    padding: 0 20px;
+  }
+
+  .dg-sec02__para1 {
+    margin-top: 22px;
+  }
+
+  .dg-sec02__para2 {
+    margin-top: 16px;
+  }
+
+  /* SECTION 03 */
+  .dg-sec03 {
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  .dg-sec03__top {
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .dg-sec03__photo-wrap {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 625 / 757;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+
+  .dg-sec03__copy {
+    padding-top: 0;
+  }
+
+  .dg-sec03__para2 {
+    margin-top: 16px;
+  }
+
+  .dg-sec03__meaning {
+    margin-top: 36px;
+  }
+
+  .dg-sec03__meaning-title {
+    font-size: clamp(19px, 4.8vw, 24px);
+    line-height: 1.35;
+    letter-spacing: -0.8px;
+  }
+
+  .dg-sec03__list {
+    margin-top: 18px;
+    gap: 14px;
+  }
+
+  .dg-sec03__item {
+    gap: 10px;
+  }
+
+  .dg-sec03__badge {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    letter-spacing: -0.4px;
+    margin-top: 1px;
+  }
+
+  .dg-sec03__item-title {
+    font-size: clamp(15.5px, 4vw, 19px);
+    line-height: 1.45;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-sec03__item-desc {
+    margin-top: 5px;
+    font-size: clamp(13.5px, 3.5vw, 16px);
+    line-height: 1.55;
+    letter-spacing: -0.4px;
+  }
+
+  /* SECTION 04 장기별 복부 진찰 */
+  .dg-sec04 {
+    margin-top: 64px;
+    padding: 0 20px;
+  }
+
+  .dg-sec04__grid {
+    margin-top: 28px;
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    column-gap: 20px;
+  }
+
+  .dg-sec04__cell--left,
+  .dg-sec04__cell--right {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  /* 모바일에서는 항상 사진 카드가 위로, 증상 설명이 아래로 배치 */
+  .dg-sec04__card {
+    order: 1;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .dg-sec04__cell--left .dg-sec04__desc,
+  .dg-sec04__cell--right .dg-sec04__desc {
+    order: 2;
+    width: 100%;
+    max-width: 380px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dg-sec04__img-box {
+    height: auto;
+    aspect-ratio: 449 / 283;
+    container-type: inline-size;
+  }
+
+  .dg-sec04__img {
+    height: 100%;
+  }
+
+  .dg-sec04__organ {
+    font-size: clamp(16px, 7.2cqw, 24px);
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+  }
+
+  .dg-sec04__area {
+    height: 44px;
+    font-size: clamp(15px, 3.9vw, 18px);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-sec04__symptoms {
+    font-size: clamp(15px, 3.9vw, 18px);
+    line-height: 1.55;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-sec04__symptom-line {
+    white-space: normal;
+  }
+
+  .dg-sec04__sub {
+    margin-top: 4px;
+    font-size: clamp(14.5px, 3.7vw, 17px);
+    line-height: 1.45;
+    letter-spacing: -0.45px;
+  }
+
+  .dg-sec04__summary {
+    margin-top: 32px;
+  }
+
+  /* SECTION 05~08 TYPE 공통 */
+  .dg-type-sec {
+    padding: 52px 16px 56px;
+  }
+
+  .dg-type-sec--first {
+    margin-top: 64px;
+  }
+
+  .dg-type-sec--next {
+    margin-top: 16px;
+  }
+
+  .dg-type-sec__label {
+    font-size: clamp(14px, 3.6vw, 18px);
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+  }
+
+  .dg-type-sec__title {
+    margin-top: 8px;
+    font-size: clamp(24px, 6.2vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -1.1px;
+  }
+
+  .dg-type-sec__subtitle {
+    margin-top: 6px;
+    font-size: clamp(13.5px, 3.6vw, 18px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-type-card,
+  .dg-type-card--with-sub {
+    margin-top: 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    padding: 32px 18px 36px;
+  }
+
+  .dg-block + .dg-block {
+    margin-top: 48px;
+  }
+
+  .dg-pill-heading {
+    min-height: 38px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    font-size: clamp(15px, 4vw, 20px);
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-block__lead {
+    margin-top: 18px;
+  }
+
+  .dg-block__lead + .dg-block__lead {
+    margin-top: 14px;
+  }
+
+  .dg-outline-box,
+  .dg-outline-box--compact {
+    margin-top: 22px;
+    border-width: 1.5px;
+    border-radius: 10px;
+    padding: 22px 16px 24px;
+  }
+
+  .dg-outline-box + .dg-outline-box {
+    margin-top: 20px;
+  }
+
+  .dg-outline-box__title {
+    margin-bottom: 18px;
+    font-size: clamp(18px, 4.8vw, 24px);
+    line-height: 1.35;
+    letter-spacing: -0.7px;
+  }
+
+  /* 체크리스트 */
+  .dg-checklist {
+    gap: 10px;
+  }
+
+  .dg-checklist--2col {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .dg-checklist--inline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  .dg-checklist__item {
+    gap: 8px;
+    font-size: clamp(14.5px, 3.8vw, 17px);
+    line-height: 1.5;
+    letter-spacing: -0.45px;
+  }
+
+  .dg-checklist__icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+  }
+
+  /* 처방 카드 */
+  .dg-rx-grid {
+    margin-top: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 20px;
+  }
+
+  .dg-rx-card__frame {
+    border-radius: 8px;
+  }
+
+  .dg-rx-card__name {
+    margin-top: 8px;
+    font-size: clamp(14.5px, 3.8vw, 18px);
+    line-height: 1.35;
+    letter-spacing: -0.45px;
+  }
+
+  /* SECTION 05 위 해부 도해 */
+  .dg-reflux-compare {
+    margin-top: 22px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+  }
+
+  .dg-reflux-diagram {
+    max-width: 420px;
+  }
+
+  /* SECTION 06 위내시경 3열 & 진통소염제 2×2 & Check Point */
+  .dg-endo3-grid {
+    margin-top: 24px;
+    gap: 12px;
+    max-width: 540px;
+  }
+
+  .dg-endo3-item__img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    aspect-ratio: 271 / 272;
+  }
+
+  .dg-endo3-item__badge {
+    margin-top: 8px;
+    min-width: 0;
+    width: 100%;
+    max-width: 132px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: clamp(11.5px, 3.1vw, 15px);
+    letter-spacing: -0.4px;
+  }
+
+  .dg-nsaid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    margin-top: 22px;
+  }
+
+  .dg-nsaid-item__circle {
+    width: 112px;
+    height: 112px;
+  }
+
+  .dg-nsaid-item__img {
+    width: 74px;
+    height: 72px;
+  }
+
+  .dg-nsaid-item__img--capsule {
+    width: 88px;
+    height: 98px;
+    transform: translateY(-4px);
+  }
+
+  .dg-nsaid-item__name {
+    margin-top: 8px;
+    font-size: clamp(14.5px, 3.8vw, 17px);
+    line-height: 1.4;
+    letter-spacing: -0.45px;
+  }
+
+  .dg-nsaid-caption {
+    margin-top: 18px;
+    font-size: clamp(14px, 3.7vw, 17px);
+    line-height: 1.5;
+    letter-spacing: -0.45px;
+  }
+
+  .dg-callout {
+    margin-top: 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dg-callout__badge {
+    min-height: 32px;
+    padding: 4px 16px;
+    border-radius: 999px;
+    font-size: clamp(13.5px, 3.5vw, 16px);
+    line-height: 1.4;
+    letter-spacing: -0.4px;
+  }
+
+  .dg-callout__text {
+    margin-top: 0;
+    font-size: clamp(14.5px, 3.7vw, 17px);
+    line-height: 1.6;
+    letter-spacing: -0.45px;
+  }
+
+  /* SECTION 07 일러스트 & 4유형 */
+  .dg-hero-illust--ibs {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 18px;
+  }
+
+  .dg-hero-illust--constipation {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 18px;
+  }
+
+  .dg-ibs-types {
+    margin-top: 16px;
+    gap: 18px;
+  }
+
+  .dg-ibs-type {
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .dg-ibs-type__icon-wrap {
+    width: 84px;
+    height: 92px;
+  }
+
+  .dg-ibs-type__circle {
+    top: 4px;
+    width: 84px;
+    height: 84px;
+  }
+
+  .dg-ibs-type__img {
+    width: 68px;
+    height: 92px;
+  }
+
+  .dg-ibs-type__name {
+    font-size: clamp(16px, 4.2vw, 19px);
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-ibs-type__desc {
+    margin-top: 4px;
+    font-size: clamp(14px, 3.6vw, 16.5px);
+    line-height: 1.55;
+    letter-spacing: -0.45px;
+  }
+
+  /* SECTION 08 변비 진행과정 & 비교표 & 부작용 */
+  .dg-stage-bar {
+    width: 100%;
+    min-height: 0;
+    padding: 12px 12px;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  .dg-stage-bar__step {
+    font-size: clamp(13px, 3.4vw, 16px);
+    line-height: 1.35;
+    letter-spacing: -0.4px;
+  }
+
+  .dg-stage-bar__arrow {
+    width: 14px;
+    height: 10px;
+  }
+
+  .dg-colon-diagram {
+    width: 100%;
+    max-width: 560px;
+    margin-top: 16px;
+  }
+
+  .dg-table-hint {
+    display: block;
+    width: 100%;
+    margin: 18px 0 6px;
+    font-size: 12.5px;
+    color: var(--dg-muted);
+    text-align: right;
+  }
+
+  .dg-table-scroll {
+    margin-top: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .dg-laxative-table {
+    min-width: 600px;
+    border-spacing: 2px 2px;
+  }
+
+  .dg-laxative-table thead th,
+  .dg-laxative-table tbody th {
+    height: auto;
+    font-size: 13.5px;
+    line-height: 1.35;
+    letter-spacing: -0.4px;
+    padding: 10px 6px;
+  }
+
+  .dg-laxative-table thead th:first-child,
+  .dg-laxative-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+
+  .dg-laxative-table tbody td {
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: -0.4px;
+    padding: 10px 6px;
+  }
+
+  .dg-laxative-table td.dg-td--tight {
+    letter-spacing: -0.5px;
+  }
+
+  .dg-table-note {
+    margin-top: 20px;
+  }
+
+  .dg-side-effects {
+    gap: 14px;
+  }
+
+  .dg-side-effects__row {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+
+  .dg-side-effects__term {
+    gap: 8px;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+
+  .dg-side-effects__desc {
+    padding-left: 26px;
+    font-size: clamp(14px, 3.6vw, 16.5px);
+    line-height: 1.55;
+    letter-spacing: -0.45px;
+    color: var(--dg-charcoal);
+  }
+}
+
+/* 태블릿 보강 (640px ~ 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .dg-sec04__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dg-checklist--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .dg-checklist--inline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dg-reflux-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dg-nsaid-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dg-table-hint {
+    display: none;
+  }
+
+  .dg-laxative-table {
+    min-width: 0;
+  }
+}
+
+/* 스마트폰 전용 (<= 639px) — PC(>=1024px) 및 태블릿(640~1023px) 무영향 */
+@media (max-width: 639px) {
+  /* 한약 처방 카드 — 모바일 1열 대형 카드 (A안) */
+  .dg-rx-grid {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .dg-rx-card__frame {
+    border-radius: 10px;
+  }
+
+  .dg-rx-card__name {
+    margin-top: 10px;
+    font-size: clamp(16px, 4.2vw, 18px);
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+
+  /* 변비약 비교표 — 모바일 가로 스크롤 없는 4종 세로 비교 카드 (A안) */
+  .dg-table-hint,
+  .dg-table-scroll {
+    display: none;
+  }
+
+  .dg-laxative-mobile {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dg-laxative-card {
+    width: 100%;
+    border: 1px solid rgba(8, 53, 96, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ffffff;
+  }
+
+  .dg-laxative-card__header {
+    margin: 0;
+    padding: 10px 14px;
+    background-color: var(--dg-navy);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+    text-align: center;
+  }
+
+  .dg-laxative-card__list {
+    margin: 0;
+    padding: 0;
+  }
+
+  .dg-laxative-card__row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .dg-laxative-card__row:first-child {
+    border-top: none;
+  }
+
+  .dg-laxative-card__term {
+    margin: 0;
+    padding: 9px 8px;
+    background-color: var(--dg-soft-blue);
+    color: var(--dg-navy);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -0.45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .dg-laxative-card__desc {
+    margin: 0;
+    padding: 9px 12px;
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.45px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    word-break: keep-all;
+  }
+}
+
+/* 초소형 모바일 (<= 359px) */
+@media (max-width: 359px) {
+  .dg-rx-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dg-laxative-card__row {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+
+  .dg-ibs-type {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
