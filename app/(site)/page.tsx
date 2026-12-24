@@ -12,8 +12,11 @@ import { PrescriptionCheckSection } from '@/components/home/PrescriptionCheckSec
 import { InformationSection } from '@/components/home/InformationSection';
 import MainPopup from '@/components/common/MainPopup';
 import { HomeColorScope } from '@/components/home/HomeColorScope';
+import { getPublicReviews } from '@/lib/reviews/reviews.server';
 
 export default function Home() {
+  const publicReviews = getPublicReviews();
+
   return (
     <HomeColorScope>
       <MainPopup />
@@ -22,7 +25,7 @@ export default function Home() {
       <MedicineIntroSection />
       <TreatmentPhilosophySection />
       <FiveOrganBalanceSection />
-      <ReviewSection />
+      <ReviewSection reviews={publicReviews} />
       <InbodyCasesSection />
       {/* <BeforeAfterSection /> */}
       <JinStorySection />
