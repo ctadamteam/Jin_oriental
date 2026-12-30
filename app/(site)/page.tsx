@@ -14,10 +14,13 @@ import { InformationSection } from '@/components/home/InformationSection';
 import MainPopup from '@/components/common/MainPopup';
 import { HomeColorScope } from '@/components/home/HomeColorScope';
 import { ClinicQuestionsSection } from '@/components/home/ClinicQuestionsSection';
+import { getPublicReviews } from '@/lib/reviews/reviews.server';
 
 export const metadata = getPageMetadata('/');
 
 export default function Home() {
+  const publicReviews = getPublicReviews();
+
   return (
     <HomeColorScope>
       <MainPopup />
@@ -26,7 +29,7 @@ export default function Home() {
       <MedicineIntroSection />
       <TreatmentPhilosophySection />
       <FiveOrganBalanceSection />
-      <ReviewSection />
+      <ReviewSection reviews={publicReviews} />
       <InbodyCasesSection />
       {/* <BeforeAfterSection /> */}
       <JinStorySection />

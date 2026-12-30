@@ -153,6 +153,11 @@ const STATIC_PAGES: readonly PageMetadataInput[] = [
     description: '교감신경과 부교감신경의 균형이 무너지며 나타나는 자율신경실조증의 이상신호, 유형, HRV 검사, 수승화강 및 맞춤 한방 관리를 안내합니다.',
   },
   {
+    path: '/immunity-tonic/digestive',
+    title: '담적병(식도염, 소화불량을 비롯한 위장질환) | 면역·보약클리닉 | 진한의원',
+    description: '담적병의 발생 원인과 복부진찰법, 역류성 식도염·기능성 소화불량증·과민성대장증후군·변비의 증상과 맞춤 한약 처방을 안내합니다.',
+  },
+  {
     path: '/immunity-tonic/thyroid',
     title: '갑상선기능저하증 | 진한의원',
     description: '갑상선기능저하증의 원인과 증상, 검사 및 관리 정보를 소개합니다. 진한의원에서 안내하는 단계별 상담, 한방 프로그램과 관련 연구 자료를 확인하세요.',
