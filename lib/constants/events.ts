@@ -14,6 +14,17 @@ export const EVENTS_PER_PAGE = 9;
 
 export const EVENT_ITEMS: EventItem[] = [
   {
+    id: 17,
+    slug: 'goun-son-booster',
+    title: "아름다움과 건강을 한 번에 '고운손 부스터' 이벤트",
+    summary: '손등·손가락 잔주름·탄력·관절 동시 케어 · 히알루론산+콜라겐+PDRN · 1회 25만원 / 5회 100만원',
+    category: 'EVENT · 피부클리닉',
+    image: '/images/events/event17.png',
+    width: 922,
+    height: 1382,
+    bgColor: '#FDF8F5',
+  },
+  {
     id: 16,
     slug: 'sonbal-ttasumjeong',
     title: "차가운 손발에 따뜻한 온기를 '손발 따숨정' 이벤트",
